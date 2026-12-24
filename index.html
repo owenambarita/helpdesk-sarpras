@@ -243,24 +243,24 @@ header{background:color-mix(in srgb,var(--card) 92%,transparent)}
 /* filter tanggal */
 .dtools{align-items:flex-end}
 .dp{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--mut)}.dp input{width:auto;height:38px;min-width:150px}
-/* accordion per hari */
-.dgrp{position:relative;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh);content-visibility:auto;contain-intrinsic-size:auto 68px}
-.dgrp.flash::after{content:"";position:absolute;inset:-2px;border-radius:16px;border:2px solid var(--acc2);pointer-events:none;animation:flash 1.5s ease-out both}
-@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
-.dhd{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;border-radius:14px;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s ease}
-.dhd:hover{background:color-mix(in srgb,var(--acc1) 12%,transparent)}.dhd:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
-.dt{flex:1;min-width:0;display:flex;flex-direction:column}.dt b{font-size:14.5px;font-weight:600}.dt small{font-size:12px;font-weight:600;color:var(--acc2)}
-.dc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* daftar berkelompok (dropdown) */
+.gh{margin:0 0 10px}.gh.g1{margin-left:16px}.gh.g2{margin-left:32px}
+.ghb{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:11px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.ghb:hover{background:var(--card2);border-color:color-mix(in srgb,var(--acc1) 45%,var(--line))}
+.ghb:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
+.ghb b{flex:1;min-width:0;font-size:14.5px;font-weight:600;overflow-wrap:anywhere}.g0>.ghb b{font-size:15.5px}
+.ghb small{margin-left:8px;font-size:12px;font-weight:600;color:var(--acc2)}
+.gc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.g1>.ghb,.g2>.ghb{box-shadow:none}
+.gh.flash .ghb{animation:flash 1.5s ease-out}
+@keyframes flash{15%{border-color:var(--acc2);box-shadow:0 0 0 3px var(--acc2)}}
 .chev{flex:none;width:9px;height:9px;margin:0 4px 0 2px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .25s ease}
-.dhd[aria-expanded="true"] .chev{transform:rotate(45deg)}
-.dbody{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .25s ease}
-.dbody.open{grid-template-rows:1fr;opacity:1}
-.dinner{min-height:0;overflow:hidden;padding:0 12px}.dbody.open .dinner{padding:2px 12px 12px}
-.dinner .tk{background:var(--card2);box-shadow:none;margin-bottom:10px}.dinner .tk:last-child{margin-bottom:0}
-.dbody.open .dinner>.tk{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
-.dinner>.tk:nth-child(2){animation-delay:.04s}.dinner>.tk:nth-child(3){animation-delay:.08s}.dinner>.tk:nth-child(4){animation-delay:.12s}.dinner>.tk:nth-child(5){animation-delay:.16s}.dinner>.tk:nth-child(6){animation-delay:.2s}.dinner>.tk:nth-child(7){animation-delay:.24s}.dinner>.tk:nth-child(n+8){animation-delay:.28s}
-@media(max-width:560px){.dhd{flex-wrap:wrap}.dc{width:100%;justify-content:flex-start;padding-left:25px}.dp{width:100%}.dp input{flex:1}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}.dbody,.chev,.dhd{transition:none}.dbody.open .dinner>.tk{animation:none}}
+.ghb[aria-expanded="true"] .chev{transform:rotate(45deg)}
+.at tr.gh{background:var(--inp)}.at tr.gh td{padding:6px 8px}.at tr.gh .ghb{box-shadow:none;min-height:42px;padding:8px 14px}
+.at tr.gh.flash{animation:none}
+@media(max-width:760px){.at tr.gh{padding:8px 10px}.at tr.gh td{display:block;padding:0}}
+@media(max-width:560px){.gh.g1{margin-left:8px}.gh.g2{margin-left:16px}.ghb{flex-wrap:wrap;gap:8px;padding:11px 12px}.gc{width:100%;justify-content:flex-start;padding-left:23px}.dp{width:100%}.dp input{flex:1}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.chev,.ghb{transition:none}}
 </style>
 </head>
 <body>
@@ -305,7 +305,7 @@ header{background:color-mix(in srgb,var(--card) 92%,transparent)}
     <button class="btn ghost" id="kdx" hidden>Hapus rentang</button>
     <div class="sp"></div>
     <label class="dp"><span>Lompat ke tanggal</span><input type="date" id="kj"></label>
-    <button class="btn ghost" id="kAll" hidden>Buka semua</button>
+    <button class="btn ghost" data-all="kerja" hidden>Buka semua</button>
    </div>
    <div class="meta" id="kSum" style="margin:0 0 4px"></div>
    <div id="lList"></div>
@@ -353,6 +353,7 @@ header{background:color-mix(in srgb,var(--card) 92%,transparent)}
     <input class="srch" id="q" type="search" placeholder="Cari tiket…">
     <div class="sp"></div>
     <button class="btn ghost" id="tOpen"></button>
+    <button class="btn ghost" data-all="tiket" hidden>Buka semua</button>
     <button class="btn ghost" id="csv" data-ic="download" hidden>Ekspor Excel</button>
    </div>
    <div class="tools">
@@ -364,7 +365,7 @@ header{background:color-mix(in srgb,var(--card) 92%,transparent)}
   </section>
 
   <section id="pArsip" hidden>
-   <div class="tools"><b id="rSum" class="meta"></b><div class="sp"></div><input class="srch" id="rq" type="search" placeholder="Cari arsip…"><button class="btn ghost" id="rcsv" data-ic="download" hidden>Ekspor arsip (Excel)</button></div>
+   <div class="tools"><b id="rSum" class="meta"></b><div class="sp"></div><input class="srch" id="rq" type="search" placeholder="Cari arsip…"><button class="btn ghost" data-all="arsip" hidden>Buka semua</button><button class="btn ghost" id="rcsv" data-ic="download" hidden>Ekspor arsip (Excel)</button></div>
    <div id="arList"></div>
   </section>
 
@@ -386,6 +387,7 @@ header{background:color-mix(in srgb,var(--card) 92%,transparent)}
    <div class="tools">
     <select id="af_cond" class="sel" aria-label="Filter kondisi"></select><select id="af_cat" class="sel" aria-label="Filter kategori"></select><select id="af_loc" class="sel" aria-label="Filter lokasi"></select><select id="af_sort" class="sel" aria-label="Urutan"><option value="no">Urut: Nomor</option><option value="name">Urut: Nama A-Z</option><option value="bad">Urut: Bermasalah dulu</option><option value="new">Urut: Terbaru</option></select>
    </div>
+   <div class="tools"><label class="dp"><span>Kelompokkan</span><select id="af_grp" class="sel"><option value="kat">Kategori</option><option value="lok">Lokasi</option><option value="kon">Kondisi</option><option value="wkt">Tahun &amp; bulan perolehan</option><option value="">Tanpa kelompok</option></select></label><div class="sp"></div><button class="btn ghost" data-all="aset" hidden>Buka semua</button></div>
    <div class="meta" id="aSum" style="margin:0 0 12px"></div>
    <div class="tblwrap"><table class="at"><thead><tr><th>No</th><th>Kode / Tag</th><th>Nama barang</th><th>Kategori</th><th>Lokasi</th><th>Kegunaan</th><th>Kondisi</th><th>Waktu</th><th></th></tr></thead><tbody id="aList"></tbody></table></div>
   </section>
@@ -401,7 +403,7 @@ header{background:color-mix(in srgb,var(--card) 92%,transparent)}
     </div>
     <div class="fa"><button class="btn" id="m_add">Simpan jadwal</button></div>
    </details>
-   <div class="tools"><div class="sp"></div><button class="btn ghost" id="mcsv" data-ic="download" hidden>Ekspor Excel</button></div>
+   <div class="tools"><div class="sp"></div><button class="btn ghost" data-all="rawat" hidden>Buka semua</button><button class="btn ghost" id="mcsv" data-ic="download" hidden>Ekspor Excel</button></div>
    <div id="mList"></div>
   </section>
  </div>
@@ -593,9 +595,9 @@ const INTS=[[7,'Mingguan (7 hari)'],[14,'2 minggu'],[30,'Bulanan (30 hari)'],[90
 const PRE=[['Servis & cuci AC','GA',90],['Cek backup & server','IT',30],['Update antivirus & Windows','IT',30],['Cek APAR / pemadam','GA',180],['Bersihkan toren air','GA',90],['Cek UPS & kabel jaringan','IT',90]];
 const QR=['Sedang saya cek ya.','Saya menuju lokasi.','Sudah saya perbaiki, mohon dicek kembali.','Mohon info detail tambahan (lokasi/foto).'];
 const DAY=864e5,ME={id:'local',role:'user'};
-const LIM={list:25,ar:25};const more=(k,n)=>n>LIM[k]?`<button class="btn ghost" data-more="${k}" style="width:100%;margin-top:4px">Tampilkan lebih banyak (${n-LIM[k]})</button>`:'';
 let ROLEKNOWN=false,afc='',afk='',afl='',aso='no',GATE=false,RAW={},ALL=[],AR=[],D={assets:[],maint:[],log:[]},CFG={ticketOpen:true},db=null,first=true,loaded=false,fs='Semua',ft='Semua',sort='new',q='',aq='',rq='',tab='kerja',pending=null,viewAs=null,N=[],unread=0,sound=true,AC=null,LATE=new Set(),MN=new Set(),OPEN=new Set(),DRAFT={};
 try{sound=localStorage.getItem('hd_snd')!=='0'}catch(e){}
+let agr='kat';try{const v=localStorage.getItem('hd_agr');if(['kat','lok','kon','wkt',''].includes(v))agr=v}catch(e){}
 const isAdmin=()=>ME.role==='admin'&&viewAs!=='user';
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
 const norm=(id,d)=>({id,name:d.name||'',loc:d.loc||'',type:d.type==='IT'?'IT':'GA',cat:d.cat||'',prio:SLA[d.prio]?d.prio:'Sedang',title:d.title||'',desc:d.desc||'',status:SC[d.status]?d.status:'Baru',pic:d.pic||'',ph:phs(d.ph),uid:d.uid||'',createdAt:+d.createdAt||Date.now(),doneAt:+d.doneAt||null,respAt:+d.respAt||null,rating:Math.min(5,Math.max(0,+d.rating||0))||null,archivedAt:+d.archivedAt||0,
@@ -725,7 +727,10 @@ function renderTiket(){
   $('#arAll').hidden=!ALL.some(t=>t.status==='Selesai');
   const L=ALL.filter(t=>(fs==='Semua'||(fs==='Lewat SLA'?late(t):t.status===fs))&&(ft==='Semua'||t.type===ft)&&(!q||(code(t)+t.title+t.desc+t.name+t.loc+t.cat+t.pic).toLowerCase().includes(q)));
   if(sort==='prio')L.sort((a,b)=>((a.status==='Selesai')-(b.status==='Selesai'))||(needReply(b)-needReply(a))||(late(b)-late(a))||(RANK[a.prio]-RANK[b.prio])||(a.createdAt-b.createdAt));
-  patchList($('#list'),!loaded?skelItems():L.length?L.slice(0,LIM.list).map(t=>({id:t.id,html:adminCard(t)})).concat(L.length>LIM.list?[{id:'_m',html:more('list',L.length)}]:[]):[{id:'_e',html:`<div class="empty">${ALL.length?'Tidak ada tiket yang cocok.':'Belum ada tiket aktif.'}</div>`}]);
+  const prio=sort==='prio';
+  const items=grouped('tiket:'+sort,loaded?L:[],prio?[]:perBulan(t=>t.createdAt),t=>({id:t.id,html:adminCard(t)}),{find:!!(q||fs!=='Semua'||ft!=='Semua'),openIf:t=>t.status!=='Selesai',count:a=>`<span class="pill cnt">${a.length} tiket</span>${a.some(t=>t.status!=='Selesai')?`<span class="pill" style="color:var(--warn)">${a.filter(t=>t.status!=='Selesai').length} belum selesai</span>`:''}`});
+  GALL.tiket=GALL['tiket:'+sort];updAll('tiket');
+  patchList($('#list'),!loaded?skelItems():items.length?items:[{id:'_e',html:`<div class="empty">${ALL.length?'Tidak ada tiket yang cocok.':'Belum ada tiket aktif.'}</div>`}]);
 }
 const head=t=>`<span class="code">${code(t)}</span><span class="pill" style="color:var(--${t.type==='IT'?'it':'ga'})">${t.type}</span><span class="pill" style="color:${PC[t.prio]}">${esc(t.prio)}</span><span class="pill" style="color:${SC[t.status]}">${esc(t.status)}</span>`;
 const stars=t=>t.rating?`<span class="pill" style="color:#f59e0b">${'★'.repeat(t.rating)}</span>`:'';
@@ -739,15 +744,16 @@ function adminCard(t){
     <div class="act adm">
       <select data-st>${['Baru','Diproses','Selesai'].map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select>
       <select data-ty title="Bidang">${['IT','GA'].map(x=>`<option ${x===t.type?'selected':''}>${x}</option>`).join('')}</select><select data-pr title="Prioritas">${['Rendah','Sedang','Tinggi','Urgent'].map(x=>`<option ${x===t.prio?'selected':''}>${x}</option>`).join('')}</select>
-      ${t.status==='Selesai'?'<button class="del arc" data-arc>'+ic('archive')+' Arsipkan</button>':''}<button class="del arc" data-tlog>'+ic('clipboard')+' Catat pekerjaan</button>
+      ${t.status==='Selesai'?'<button class="del arc" data-arc>'+ic('archive')+' Arsipkan</button>':''}<button class="del arc" data-tlog>${ic('clipboard')} Catat pekerjaan</button>
     </div>${chatHtml(t,true,true)}</div>`;
 }
 /* Tab Arsip */
 function renderArsip(){
   const L=AR.filter(t=>!rq||(code(t)+t.title+t.desc+t.name+t.loc+t.cat+t.pic+t.msgs.map(m=>m.text).join(' ')).toLowerCase().includes(rq)).sort((a,b)=>b.archivedAt-a.archivedAt);
   $('#rSum').textContent=AR.length+' tiket tersimpan di arsip';
-  patchList($('#arList'),L.length?L.slice(0,LIM.ar).map(t=>({id:t.id,html:`<div class="tk ${t.type}" data-id="${esc(t.id)}"><div class="row">${head(t)}<span class="pill" style="color:var(--mut)">Diarsipkan ${fd(t.archivedAt)}</span>${stars(t)}</div>${body(t)}${phHtml(t.ph)}
-    <div class="acts"><button class="del arc" data-restore>${ic('undo')} Pulihkan</button><button class="del" data-del>Hapus permanen</button></div>${chatHtml(t,false,false)}</div>`})).concat(L.length>LIM.ar?[{id:'_m',html:more('ar',L.length)}]:[]):[{id:'_e',html:'<div class="empty">Arsip kosong. Tiket yang sudah selesai bisa diarsipkan dari tab Tiket, dan seluruh percakapannya ikut tersimpan.</div>'}]);
+  const items=grouped('arsip',L,perBulan(t=>t.createdAt),t=>({id:t.id,html:`<div class="tk ${t.type}" data-id="${esc(t.id)}"><div class="row">${head(t)}<span class="pill" style="color:var(--mut)">Diarsipkan ${fd(t.archivedAt)}</span>${stars(t)}</div>${body(t)}${phHtml(t.ph)}
+    <div class="acts"><button class="del arc" data-restore>${ic('undo')} Pulihkan</button><button class="del" data-del>Hapus permanen</button></div>${chatHtml(t,false,false)}</div>`}),{find:!!rq,count:a=>`<span class="pill cnt">${a.length} tiket</span>`});
+  patchList($('#arList'),items.length?items:[{id:'_e',html:'<div class="empty">Arsip kosong. Tiket yang sudah selesai bisa diarsipkan dari tab Tiket, dan seluruh percakapannya ikut tersimpan.</div>'}]);
 }
 /* Tampilan pengguna */
 function renderUser(){
@@ -779,11 +785,14 @@ function renderAset(){
   setN('#as_war',all.filter(x=>x.war&&x.war-Date.now()<30*DAY).length);
   $('#as_val').textContent=rp(all.reduce((s,x)=>s+x.price*x.qty,0));
   const kinds=[...new Set(AKAT.concat(all.map(x=>x.kind).filter(Boolean)))],locs=[...new Set(all.map(x=>x.loc).filter(Boolean))].sort();
-  fillSel('#af_cond','Semua kondisi',['Bermasalah'].concat(Object.keys(CONDS)),afc);fillSel('#af_cat','Semua kategori',kinds,afk);fillSel('#af_loc','Semua lokasi',locs,afl);$('#af_sort').value=aso;
+  fillSel('#af_cond','Semua kondisi',['Bermasalah'].concat(Object.keys(CONDS)),afc);fillSel('#af_cat','Semua kategori',kinds,afk);fillSel('#af_loc','Semua lokasi',locs,afl);$('#af_sort').value=aso;$('#af_grp').value=agr;
   let A=all.filter(x=>(!afc||(afc==='Bermasalah'?bad(x):x.cond===afc))&&(!afk||x.kind===afk)&&(!afl||x.loc===afl)&&(!aq||[x.code,x.name,x.brand,x.sn,x.kind,x.loc,x.usage,x.holder,x.issue].join(' ').toLowerCase().includes(aq)));
   if(aso==='name')A.sort((a,b)=>a.name.localeCompare(b.name));else if(aso==='bad')A.sort((a,b)=>(bad(b)-bad(a))||(a.no-b.no));else if(aso==='new')A.sort((a,b)=>b.createdAt-a.createdAt);
   $('#aSum').textContent='Menampilkan '+A.length+' dari '+all.length+' aset · '+nb+' perlu perhatian';
-  patchList($('#aList'),A.length?A.map(x=>{
+  const pk=v=>v||'';
+  const LV={kat:[{key:x=>pk(x.kind),label:k=>esc(k||'Tanpa kategori'),sort:asc}],lok:[{key:x=>pk(x.loc),label:k=>esc(k||'Lokasi belum diisi'),sort:asc}],
+    kon:[{key:x=>x.cond,label:k=>esc(k),sort:(a,b)=>(ISSUEC.includes(b)-ISSUEC.includes(a))||asc(a,b)}],wkt:perBulan(x=>x.acq),'':[]}[agr];
+  const baris=x=>{
     const wp=!x.war?'':x.war<Date.now()?'<div class="meta" style="color:var(--bad)">Garansi habis</div>':x.war-Date.now()<30*DAY?`<div class="meta" style="color:var(--warn)">Garansi ${Math.ceil((x.war-Date.now())/DAY)} hari lagi</div>`:`<div class="meta">Garansi s.d. ${fd(x.war)}</div>`;
     const sub=[x.brand,x.sn?'SN '+x.sn:'',x.qty>1?x.qty+' unit':''].filter(Boolean).map(esc).join(' · ');
     return {id:x.id,html:`<tr data-id="${esc(x.id)}" class="${bad(x)?'bd':''}">
@@ -795,17 +804,23 @@ function renderAset(){
      <td data-l="Kegunaan"><div>${esc(x.usage||'–')}</div></td>
      <td data-l="Kondisi"><div><select data-cond style="color:${CONDS[x.cond]}">${Object.keys(CONDS).map(c=>`<option ${c===x.cond?'selected':''}>${c}</option>`).join('')}</select>${bad(x)?`<input data-issue value="${esc(x.issue)}" placeholder="Keterangan kerusakan" maxlength="160">`:''}${x.cond!=='Baik'&&x.condAt?`<div class="meta" style="margin-top:4px">sejak ${fd(x.condAt)}</div>`:''}</div></td>
      <td data-l="Waktu"><div><div><span class="meta">Perolehan</span> ${x.acq?fd(x.acq):'–'}</div><div class="meta">Dicatat ${x.createdAt?fd(x.createdAt):'–'}</div>${wp}</div></td>
-     <td class="c-ac" data-l=""><button class="del arc" data-edit>Ubah</button><button class="del" data-del>Hapus</button></td></tr>`}}):[{id:'_e',html:`<tr class="er"><td><div class="empty" style="border:0">${all.length?'Tidak ada aset yang cocok dengan filter.':'Belum ada aset. Klik “Tambah aset” untuk mulai mendata laptop, printer, alat medis, AC, kendaraan, dan lainnya.'}</div></td></tr>`}]);
+     <td class="c-ac" data-l=""><button class="del arc" data-edit>Ubah</button><button class="del" data-del>Hapus</button></td></tr>`}};
+  const items=grouped('aset:'+agr,A,LV,baris,{row:true,find:!!(aq||afc||afk||afl),count:a=>`<span class="pill cnt">${a.length} aset</span>${a.some(bad)?`<span class="pill" style="color:var(--bad)">${a.filter(bad).length} perlu perhatian</span>`:''}`});
+  GALL.aset=agr?GALL['aset:'+agr]:[];updAll('aset');
+  patchList($('#aList'),A.length?items:[{id:'_e',html:`<tr class="er"><td><div class="empty" style="border:0">${all.length?'Tidak ada aset yang cocok dengan filter.':'Belum ada aset. Klik “Tambah aset” untuk mulai mendata laptop, printer, alat medis, AC, kendaraan, dan lainnya.'}</div></td></tr>`}]);
 }
 const nextDue=m=>(+m.last||Date.now())+(+m.every||30)*DAY;
 function renderRawat(){
   const M=D.maint.slice().sort((a,b)=>nextDue(a)-nextDue(b));
-  patchList($('#mList'),M.length?M.map(m=>{
+  const kartu=m=>{
     const nd=nextDue(m),df=nd-Date.now(),tm=m.team==='IT'?'IT':'GA';
     const sp=df<0?`<span class="pill" style="color:var(--bad)">Terlambat ${Math.ceil(-df/DAY)} hari</span>`:df<7*DAY?`<span class="pill" style="color:var(--warn)">${Math.ceil(df/DAY)} hari lagi</span>`:`<span class="pill" style="color:var(--ok)">Aman · ${Math.ceil(df/DAY)} hari lagi</span>`;
     return {id:m.id,html:`<div class="tk ${tm}" data-id="${esc(m.id)}"><div class="row"><span class="pill" style="color:var(--${tm==='IT'?'it':'ga'})">${tm}</span>${sp}</div>
     <h3>${esc(m.name)}</h3><div class="meta">Setiap ${+m.every||30} hari · terakhir ${fd(+m.last)} · berikutnya ${fd(nd)}</div>
-    <div class="acts"><button class="btn" data-done>${ic('check')} Selesai dikerjakan hari ini</button><button class="del" data-del>Hapus</button></div></div>`}}):[{id:'_e',html:'<div class="empty">Belum ada jadwal. Pilih salah satu contoh di “Tambah jadwal perawatan” untuk mempercepat.</div>'}]);
+    <div class="acts"><button class="btn" data-done>${ic('check')} Selesai dikerjakan hari ini</button><button class="del" data-del>Hapus</button></div></div>`}};
+  const telat=m=>nextDue(m)<Date.now();
+  const items=grouped('rawat',M,[{key:m=>telat(m)?'0':dayKey(nextDue(m)).slice(0,4),label:k=>k==='0'?'Terlambat, segera kerjakan':thn(k),sort:asc},{key:m=>dayKey(nextDue(m)).slice(0,7),label:bln,sort:asc}],kartu,{count:a=>`<span class="pill" style="color:var(--${telat(a[0])?'bad':'pri'})">${a.length} jadwal</span>`});
+  patchList($('#mList'),M.length?items:[{id:'_e',html:'<div class="empty">Belum ada jadwal. Pilih salah satu contoh di “Tambah jadwal perawatan” untuk mempercepat.</div>'}]);
 }
 
 /* Penyimpanan tiket: satu dokumen per pengguna (req/<id>) agar aturan database bisa membatasi akses.
@@ -852,15 +867,14 @@ const dbop={
 const sure=(btn,key,fn)=>{if(pending!==key){pending=key;btn.textContent='Yakin hapus?';return}pending=null;fn()};
 
 $('#list').addEventListener('change',e=>{
-  const id=e.target.closest('.tk').dataset.id;
+  const tk=e.target.closest('.tk');if(!tk)return;const id=tk.dataset.id;
   if(e.target.matches('[data-st]'))setStatus(id,e.target.value);
   if(e.target.matches('[data-ty]'))setTeam(id,e.target.value);
   if(e.target.matches('[data-pr]'))setPrio(id,e.target.value);
 });
-$('#list').addEventListener('click',e=>{if(e.target.closest('[data-more]')){LIM.list+=25;render();return}const b=e.target.closest('[data-arc]');if(b)archive([b.closest('.tk').dataset.id]);const tl=e.target.closest('[data-tlog]');if(tl){const t=find(tl.closest('.tk').dataset.id);if(t)openLog(null,{title:t.title,detail:t.desc,fd:t.type,loc:t.loc,tkt:code(t),status:t.status==='Selesai'?'Selesai':'Proses'})}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-arc]');if(b)archive([b.closest('.tk').dataset.id]);const tl=e.target.closest('[data-tlog]');if(tl){const t=find(tl.closest('.tk').dataset.id);if(t)openLog(null,{title:t.title,detail:t.desc,fd:t.type,loc:t.loc,tkt:code(t),status:t.status==='Selesai'?'Selesai':'Proses'})}});
 $('#arAll').onclick=()=>archive(ALL.filter(t=>t.status==='Selesai').map(t=>t.id));
 $('#arList').addEventListener('click',e=>{
-  if(e.target.closest('[data-more]')){LIM.ar+=25;render();return}
   const tk=e.target.closest('.tk');if(!tk)return;const id=tk.dataset.id;
   if(e.target.closest('[data-restore]'))restore(id);
   if(e.target.matches('[data-del]'))sure(e.target,id,()=>{db?db.doc('arsip/'+id).delete().catch(()=>toast('Gagal menghapus')):(AR=AR.filter(x=>x.id!==id),render())});
@@ -920,7 +934,7 @@ $('#a_cond').innerHTML=Object.keys(CONDS).map(k=>`<option>${k}</option>`).join('
 $('#a_cond').onchange=()=>{$('#a_issueBox').hidden=!ISSUEC.includes($('#a_cond').value)};
 $('#a_cat').onchange=()=>{$('#a_code').placeholder=nextCode($('#a_cat').value)+' (otomatis)'};
 $('#aNew').onclick=()=>openAsset();$('#aCancel').onclick=()=>$('#aDlg').close();
-[['#af_cond',v=>afc=v],['#af_cat',v=>afk=v],['#af_loc',v=>afl=v],['#af_sort',v=>aso=v]].forEach(([s,f])=>$(s).onchange=e=>{f(e.target.value);render()});
+[['#af_cond',v=>afc=v],['#af_cat',v=>afk=v],['#af_loc',v=>afl=v],['#af_sort',v=>aso=v],['#af_grp',v=>{agr=v;try{localStorage.setItem('hd_agr',v)}catch(e){}}]].forEach(([s,f])=>$(s).onchange=e=>{f(e.target.value);render()});
 $('#m_int').innerHTML=INTS.map(([d,l])=>`<option value="${d}">${l}</option>`).join('');
 $('#m_last').value=todayStr();
 $('#presets').innerHTML=PRE.map(([n],i)=>`<button class="chip" data-p="${i}">${n}</button>`).join('');
@@ -1095,6 +1109,43 @@ $('#mcsv').onclick=()=>exportSimple('Perawatan','Jadwal Perawatan Rutin SARPRAS'
 const phs=a=>(Array.isArray(a)?a:[]).filter(p=>p&&typeof p.id==='string'&&typeof p.t==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.t)).slice(0,5).map(p=>({id:p.id,t:p.t}));
 const SIGRE=/<span data-ago="\d+">[^<]*<\/span>|<span class="pill sla"[^>]*>[^<]*<\/span>/g;
 const mkNode=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+/* ===== Kelompok dropdown, dipakai semua daftar. Kelompok tertutup tidak digambar. ===== */
+const GOPEN=new Map(),GALL={},GPATH={};
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const thn=k=>k?'Tahun '+k:'Tanpa tanggal',bln=k=>k?BULAN[+k.slice(5,7)-1]+' '+k.slice(0,4):'Tanggal belum diisi';
+const desc=(a,b)=>b.localeCompare(a),asc=(a,b)=>a.localeCompare(b);
+const perBulan=f=>[{key:x=>f(x)?dayKey(f(x)).slice(0,4):'',label:thn},{key:x=>f(x)?dayKey(f(x)).slice(0,7):'',label:bln}];
+/* o.find: sedang mencari/memfilter, semua kelompok terbuka. o.row: baris tabel. o.count: isi lencana. */
+function grouped(sc,list,levels,item,o){
+  o=o||{};const out=[],all=GALL[sc]=[];
+  /* data baru atau pindah kelompok: buka kelompoknya supaya tidak terlihat hilang */
+  if(list.length){const lama=GPATH[sc],peta=lama||(GPATH[sc]=new Map());
+    list.forEach(x=>{const ks=levels.map(L=>L.key(x)),sig=ks.join('/');
+      if(lama&&peta.get(x.id)!==sig)[sc,'f:'+sc].forEach(p=>ks.forEach(k=>{p+='/'+k;GOPEN.set(p,true)}));
+      peta.set(x.id,sig)})}
+  (function walk(arr,d,path,vis,first){
+    if(d===levels.length){if(vis)arr.forEach(x=>out.push(item(x)));return}
+    const L=levels[d],m=new Map();arr.forEach(x=>{const k=L.key(x);m.has(k)?m.get(k).push(x):m.set(k,[x])});
+    [...m.keys()].sort(L.sort||desc).forEach((k,i)=>{
+      const p=path+'/'+k,a=m.get(k),top=first&&i===0;
+      if(!GOPEN.has(p))GOPEN.set(p,!!o.find||top||!!(o.openIf&&a.some(o.openIf)));
+      const open=GOPEN.get(p);all.push(p);
+      if(vis){
+        const b=`<button type="button" class="ghb" data-g="${esc(p)}" aria-expanded="${open}"><span class="chev" aria-hidden="true"></span><b>${L.label(k)}</b><span class="gc">${o.count?o.count(a):`<span class="pill cnt">${a.length} data</span>`}</span></button>`;
+        out.push({id:'h:'+p,html:o.row?`<tr class="gh g${d}"><td colspan="9">${b}</td></tr>`:`<div class="gh g${d}">${b}</div>`});
+      }
+      walk(a,d+1,p,vis&&open,top);
+    });
+  })(list,0,(o.find?'f:':'')+sc,true,true);
+  updAll(sc);return out;
+}
+function updAll(sc){const b=document.querySelector(`[data-all="${sc}"]`),a=GALL[sc]||[];if(!b)return;b.hidden=!a.length;b.textContent=a.some(p=>!GOPEN.get(p))?'Buka semua':'Tutup semua'}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-g]');
+  if(g){const p=g.dataset.g;GOPEN.set(p,!GOPEN.get(p));render();const n=document.querySelector(`[data-g="${CSS.escape(p)}"]`);if(n)n.focus({preventScroll:true});return}
+  const b=e.target.closest('[data-all]');
+  if(b){const a=GALL[b.dataset.all]||[],v=a.some(p=>!GOPEN.get(p));a.forEach(p=>GOPEN.set(p,v));render()}
+});
 function patchList(el,items){
   const cache=el._c||(el._c=new Map()),keep=new Set();let cur=el.firstElementChild,idx=0;
   for(const it of items){
@@ -1196,7 +1247,7 @@ const ymdhm=ms=>new Date(ms+7*36e5).toISOString().slice(0,16);
 const hm=ms=>ms?new Date(ms).toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hour12:false}).replace('.',':'):'';
 const dayLabel=k=>new Date(k+'T00:00:00+07:00').toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const kn=x=>({id:x.id,title:x.title||'',detail:x.detail||'',fd:x.fd==='IT'?'IT':'GA',kind:x.kind||'Lainnya',loc:x.loc||'',assetId:x.assetId||'',assetCode:x.assetCode||'',status:KST[x.status]?x.status:'Selesai',at:+x.at||+x.createdAt||0,dur:+x.dur||0,tkt:x.tkt||'',ph:phs(x.ph),createdAt:+x.createdAt||0,doneAt:+x.doneAt||0});
-let kPer='Bulan ini',kfs='',kff='',kq='',kdf='',kdt='',kInit=false,KDAYS=[],KMAP=new Map();LIM.k=25;const KOPEN=new Set();
+let kPer='Semua',kfs='',kff='',kq='',kdf='',kdt='',KSHOWN=new Set();
 function weekKeys(){const d=new Date(Date.now()+7*36e5),dow=(d.getUTCDay()+6)%7,s=new Date(d.getTime()-dow*DAY);return[s.toISOString().slice(0,10),new Date(s.getTime()+6*DAY).toISOString().slice(0,10)]}
 function renderKerja(){
   const L0=D.log,td=dayKey(Date.now()),mo=td.slice(0,7),[w0,w1]=weekKeys();
@@ -1211,46 +1262,30 @@ function renderKerja(){
   const L=L0.filter(x=>{const d=dk(x);return(ranged?((!f0||d>=f0)&&(!f1||d<=f1)):(kPer==='Semua'||(kPer==='Hari ini'?d===td:kPer==='7 hari'?d>=d7:d.slice(0,7)===mo)))&&(!kfs||x.status===kfs)&&(!kff||x.fd===kff)&&(!kq||[x.title,x.detail,x.loc,x.assetCode,x.tkt,x.kind].join(' ').toLowerCase().includes(kq))}).sort((a,b)=>b.at-a.at);
   $('#kSum').textContent=L.length+' pekerjaan ditampilkan'+(ranged?' · rentang '+(f0?fd(dms(f0)):'awal')+' sampai '+(f1?fd(dms(f1)):'sekarang'):'');
   chips($('#kPer'),['Hari ini','7 hari','Bulan ini','Semua'],ranged?'':kPer,v=>{kPer=v;kdf=kdt='';$('#kdf').value='';$('#kdt').value=''});
-  if(!kInit&&loaded){kInit=true;KOPEN.add(td)}
-  const byDay=new Map();L.forEach(x=>{const k=dk(x);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(x)});
-  const keys=[...byDay.keys()];KMAP=byDay;KDAYS=keys.slice(0,LIM.k);
-  $('#kdx').hidden=!ranged;updAll();
-  const items=KDAYS.map(k=>({id:'g'+k,html:groupHtml(k,byDay.get(k),KOPEN.has(k))}));
-  if(keys.length>LIM.k)items.push({id:'_m',html:more('k',keys.length)});
+  const belum=x=>x.status==='Proses'||x.status==='Pending';
+  KSHOWN=new Set(L.map(dk));$('#kdx').hidden=!ranged;
+  const hari={key:dk,label:k=>dayLabel(k)+(k===td?'<small>Hari ini</small>':k===dayKey(Date.now()-DAY)?'<small>Kemarin</small>':'')};
+  const items=grouped('kerja',loaded?L:[],perBulan(x=>x.at).concat(hari),x=>({id:x.id,html:kCard(x)}),
+    {find:!!(kq||kfs||kff||ranged),count:a=>`<span class="pill cnt">${a.length} pekerjaan</span><span class="pill st-Selesai">${a.filter(x=>x.status==='Selesai').length} selesai</span>${a.some(belum)?`<span class="pill st-Pending">${a.filter(belum).length} belum tuntas</span>`:''}`});
   patchList($('#lList'),!loaded?skelItems():items.length?items:[{id:'_e',html:`<div class="empty">${L0.length?'Tidak ada catatan pada filter ini.':'Belum ada catatan. Klik “Catat pekerjaan” untuk mulai mencatat apa yang kamu kerjakan hari ini.'}</div>`}]);
-}
-/* Accordion: isi hari hanya digambar saat dibuka */
-function groupHtml(k,arr,open){
-  const done=arr.filter(x=>x.status==='Selesai').length,rel=k===dayKey(Date.now())?'Hari ini':k===dayKey(Date.now()-DAY)?'Kemarin':'';
-  return `<section class="dgrp" data-day="${k}"><button type="button" class="dhd" aria-expanded="${open?'true':'false'}" data-dtoggle><span class="chev" aria-hidden="true"></span><span class="dt"><b>${dayLabel(k)}</b>${rel?`<small>${rel}</small>`:''}</span><span class="dc"><span class="pill cnt">${arr.length} pekerjaan</span><span class="pill st-Selesai">${done} selesai</span></span></button><div class="dbody${open?' open':''}"><div class="dinner">${open?arr.map(kCard).join(''):''}</div></div></section>`;
-}
-function updAll(){const b=$('#kAll');b.hidden=!KDAYS.length;b.textContent=KDAYS.some(k=>!KOPEN.has(k))?'Buka semua':'Tutup semua'}
-function toggleDay(sec){
-  const k=sec.dataset.day,hd=sec.querySelector('.dhd'),body=sec.querySelector('.dbody'),inner=sec.querySelector('.dinner'),open=!KOPEN.has(k);
-  if(open){KOPEN.add(k);inner.innerHTML=(KMAP.get(k)||[]).map(kCard).join('');hd.setAttribute('aria-expanded','true');requestAnimationFrame(()=>requestAnimationFrame(()=>body.classList.add('open')))}
-  else{KOPEN.delete(k);hd.setAttribute('aria-expanded','false');body.classList.remove('open');setTimeout(()=>{if(!KOPEN.has(k))inner.innerHTML=''},360)}
-  const c=$('#lList')._c&&$('#lList')._c.get('g'+k);if(c)c.sig=groupHtml(k,KMAP.get(k)||[],open).replace(SIGRE,'');
-  updAll();
 }
 function jumpDay(v){
   if(!D.log.some(x=>dayKey(x.at)===v))return toast('Tidak ada catatan pekerjaan pada '+fd(dms(v)));
-  if(!KDAYS.includes(v)){kPer='Semua';kdf=kdt='';kfs='';kff='';kq='';$('#kdf').value='';$('#kdt').value='';$('#kq').value='';const all=[...new Set(D.log.map(x=>dayKey(x.at)))].sort().reverse(),i=all.indexOf(v);if(i>=LIM.k)LIM.k=i+1}
-  KOPEN.add(v);render();
-  requestAnimationFrame(()=>{const el=$('#lList').querySelector(`[data-day="${v}"]`);if(el){el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}});
+  if(!KSHOWN.has(v)){kPer='Semua';kdf=kdt='';kfs='';kff='';kq='';$('#kdf').value='';$('#kdt').value='';$('#kq').value=''}
+  const root=(kq||kfs||kff||kdf||kdt?'f:':'')+'kerja',path=[v.slice(0,4),v.slice(0,7),v].reduce((p,k)=>{p+='/'+k;GOPEN.set(p,true);return p},root);
+  render();
+  requestAnimationFrame(()=>{const b=document.querySelector(`[data-g="${path}"]`);if(b){const el=b.closest('.gh');el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}});
 }
 $('#kdf').onchange=e=>{kdf=e.target.value;render()};
 $('#kdt').onchange=e=>{kdt=e.target.value;render()};
 $('#kdx').onclick=()=>{kdf=kdt='';$('#kdf').value='';$('#kdt').value='';render()};
 $('#kj').onchange=e=>{const v=e.target.value;e.target.value='';if(v)jumpDay(v)};
-$('#kAll').onclick=()=>{const anyClosed=KDAYS.some(k=>!KOPEN.has(k));KDAYS.forEach(k=>{anyClosed?KOPEN.add(k):KOPEN.delete(k)});render()};
 const kCard=x=>`<div class="tk kw ${x.fd}" data-id="${esc(x.id)}"><div class="kt"><b>${hm(x.at)}</b><span class="meta">${x.dur?x.dur+' mnt':''}</span></div><div class="kb">
   <div class="row"><span class="pill st-${x.status}">${x.status}</span><span class="pill" style="color:var(--${x.fd==='IT'?'it':'ga'})">${x.fd}</span><span class="pill" style="color:var(--mut)">${esc(x.kind)}</span>${x.tkt?`<span class="pill" style="color:var(--pri)">Tiket ${esc(x.tkt)}</span>`:''}</div>
   <h3>${esc(x.title)}</h3>${x.detail?`<p>${esc(x.detail)}</p>`:''}
   <div class="meta">${[x.loc,x.assetCode?'Aset '+x.assetCode:''].filter(Boolean).map(esc).join(' · ')}</div>${phHtml(x.ph)}
   <div class="acts">${x.status==='Selesai'||x.status==='Dibatalkan'?'':`<button class="del arc" data-kdone>${ic('check')} Tandai selesai</button>`}<button class="del arc" data-kedit>Ubah</button><button class="del" data-kdel>Hapus</button></div></div></div>`;
 $('#lList').addEventListener('click',e=>{
-  const dh=e.target.closest('[data-dtoggle]');if(dh){toggleDay(dh.closest('.dgrp'));return}
-  if(e.target.closest('[data-more]')){LIM.k+=25;render();return}
   const tk=e.target.closest('.tk');if(!tk)return;const id=tk.dataset.id,x=D.log.find(a=>a.id===id);if(!x)return;
   if(e.target.closest('[data-kdone]'))dbop.upd('log',id,{status:'Selesai',doneAt:Date.now(),updatedAt:Date.now()});
   if(e.target.closest('[data-kedit]'))openLog(id);
