@@ -344,8 +344,7 @@ dialog.kecil{width:min(460px,94vw)}#fDlg .fa{display:grid;grid-template-columns:
     <button type="button" class="btn ghost fbtn" data-filter="fp_k" aria-expanded="false">Filter</button>
     <div class="sp"></div>
     <button class="btn ghost" data-all="kerja" hidden>Buka semua</button>
-    <button class="btn ghost" id="kcsv" data-ic="download" hidden>Ekspor Excel / Word</button>
-    <button class="btn ghost" id="wkBtn" data-ic="clipboard" hidden>Laporan mingguan</button>
+    <button class="btn ghost" id="kcsv" data-ic="download" hidden>Laporan harian / mingguan / bulanan</button>
    </div>
    <div class="fpanel" id="fp_k">
    <div class="tools"><div class="row" id="kPer"></div><select id="kf_st" class="sel" aria-label="Filter status"></select><select id="kf_fd" class="sel" aria-label="Filter bidang"></select></div>
@@ -508,10 +507,16 @@ dialog.kecil{width:min(460px,94vw)}#fDlg .fa{display:grid;grid-template-columns:
   <div class="fh">Foto hasil kerja (opsional, maks. 5)</div><div id="kPh"></div>
   <div class="fa" style="gap:8px;margin-top:6px"><button type="button" class="btn ghost" id="kCancel">Batal</button><button class="btn" id="kSave">Simpan catatan</button></div>
 </form></dialog>
-<dialog id="xDlg"><form id="xForm" method="dialog"><h2 id="xTitle">Ekspor laporan</h2>
-  <p class="meta" style="margin:0">Pilih bulan dan format. Laporan berisi rekap bulanan, rekap tiap minggu, dan rincian lengkapnya.</p>
-  <div><label>Bulan</label><input id="x_month" type="month" required pattern="\d{4}-\d{2}"></div>
-  <div><label>Format</label><div class="row" style="gap:18px"><label class="chk"><input type="radio" name="x_fmt" value="xlsx" checked> Excel (.xlsx)</label><label class="chk"><input type="radio" name="x_fmt" value="docx"> Word (.docx)</label></div></div>
+<dialog id="xDlg" class="kecil"><form id="xForm" method="dialog" novalidate><h2 id="xTitle">Ekspor laporan</h2>
+  <div class="row" id="xJenis"><button type="button" class="chip" data-xj="h">Harian</button><button type="button" class="chip" data-xj="m">Mingguan</button><button type="button" class="chip" data-xj="b">Bulanan</button></div>
+  <p class="meta" id="xInfo" style="margin:0"></p>
+  <div id="xH"><div class="row" style="margin-bottom:8px"><button type="button" class="chip" data-hr="0">Hari ini</button><button type="button" class="chip" data-hr="1">Kemarin</button></div><label>Tanggal</label><input id="x_day" type="date"></div>
+  <div id="xW"><div class="row" style="margin-bottom:8px"><button type="button" class="chip" data-mg="0">Minggu ini</button><button type="button" class="chip" data-mg="1">Minggu lalu</button></div><div class="two"><div><label>Dari</label><input id="w_a" type="date"></div><div><label>Sampai</label><input id="w_b" type="date"></div></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="x_rapat"> Sertakan tiket, perawatan, dan aset (rekap untuk rapat pimpinan)</label></div>
+  <div id="xB"><label>Bulan</label><input id="x_month" type="month"></div>
+  <p class="meta" id="xAda" style="margin:0;font-weight:600"></p>
+  <div><label>Format</label><div class="row" style="gap:18px"><label class="chk"><input type="radio" name="x_fmt" value="docx"> Word (.docx)</label><label class="chk"><input type="radio" name="x_fmt" value="xlsx"> Excel (.xlsx)</label></div></div>
+  <label class="chk" id="x_ttdw"><input type="checkbox" id="x_ttd" checked> Tambahkan kolom tanda tangan</label>
   <label class="chk" id="x_fullw" hidden><input type="checkbox" id="x_full" checked> Foto resolusi penuh di Word (lebih jelas, file lebih besar)</label>
   <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="xCancel">Batal</button><button class="btn" id="xGo">Unduh</button></div></form></dialog>
 <datalist id="petugasList"></datalist>
@@ -530,12 +535,6 @@ dialog.kecil{width:min(460px,94vw)}#fDlg .fa{display:grid;grid-template-columns:
   <div class="two"><div><label>Bidang</label><select id="e_team"><option>IT</option><option>GA</option></select></div><div><label>Ulangi setiap</label><select id="e_int"></select></div></div>
   <div><label>Terakhir dilakukan</label><input id="e_last" type="date" required></div>
   <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="eCancel">Batal</button><button class="btn" id="eGo">Simpan perubahan</button></div></form></dialog>
-<dialog id="wDlg" class="kecil"><form id="wForm" method="dialog"><h2>Laporan mingguan</h2>
-  <p class="meta" style="margin:0">Gabungan pekerjaan, tiket, aset, dan perawatan untuk rapat dengan pimpinan.</p>
-  <div class="row"><button type="button" class="chip" data-mg="0">Minggu ini</button><button type="button" class="chip" data-mg="1">Minggu lalu</button></div>
-  <div class="two"><div><label>Dari</label><input id="w_a" type="date" required></div><div><label>Sampai</label><input id="w_b" type="date" required></div></div>
-  <div><label>Format</label><div class="row" style="gap:18px"><label class="chk"><input type="radio" name="w_fmt" value="docx" checked> Word (.docx)</label><label class="chk"><input type="radio" name="w_fmt" value="xlsx"> Excel (.xlsx)</label></div></div>
-  <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="wCancel">Batal</button><button class="btn" id="wGo">Unduh laporan</button></div></form></dialog>
 <dialog id="rDlg" class="kecil"><form method="dialog"><h2>Pulihkan dari cadangan</h2><div id="rInfo" style="font-size:14px"></div>
   <label class="chk" id="rOverBox" hidden><input type="checkbox" id="rOver"> <span id="rOverTxt"></span></label>
   <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="rNo">Tutup</button><button type="button" class="btn" id="rGo">Pulihkan</button></div></form></dialog>
@@ -1518,7 +1517,7 @@ function kit(wb,title,sub,cw,nama){
 const F_KST={'Selesai':'FFDCFCE7','Proses':'FFE0E7FF','Pending':'FFFEF3C7','Terjadwal':'FFEDE9FE','Dibatalkan':'FFF1F5F9'};
 const LCOLS=[{h:'No',w:5,a:'center',v:(x,n)=>n+1},{h:'Tanggal',w:14,f:DO,v:x=>WIB(x.at)},{h:'Jam',w:8,a:'center',v:x=>hm(x.at)},{h:'Pekerjaan',w:34,v:x=>x.title},{h:'Detail',w:40,v:x=>x.detail},{h:'Bidang',w:8,a:'center',v:x=>x.fd},{h:'Jenis',w:20,v:x=>x.kind},{h:'Petugas',w:18,v:x=>x.by},{h:'Lokasi',w:18,v:x=>x.loc},{h:'Aset',w:12,v:x=>x.assetCode},{h:'Tiket',w:10,v:x=>x.tkt},{h:'Status',w:12,a:'center',v:x=>x.status,fill:F_KST},{h:'Durasi (mnt)',w:11,a:'center',v:x=>x.dur||null},{h:'Foto',w:38,a:'center',va:'bottom',v:x=>x.ph.length?x.ph.length+' foto':'',img:x=>x._cg}];
 const rnd1=n=>Math.round(n*10)/10;
-async function exportLog(ym){
+async function exportLog(ym,ttd){
   if(!(await loadExcel()))return toast('Fitur Excel gagal dimuat, periksa koneksi internet');
   const list=D.log.filter(x=>inMonth(x.at,ym)).sort((a,b)=>a.at-b.at),wk=weeksOf(ym),sub=ORG+' · Dicetak '+stampTxt();
   await prepCollages(list);
@@ -1531,6 +1530,7 @@ async function exportLog(ym){
     k.gap();k.head(['Rekap per minggu','Rentang tanggal','Total'].concat(STAT,['Durasi (jam)']));
     wk.forEach(w=>{const l=inW(list,w);k.row([w.label.split(' (')[0],w.s+'–'+w.e+' '+MON[+ym.slice(5)-1].slice(0,3),l.length].concat(STAT.map(s=>l.filter(x=>x.status===s).length),[rnd1(l.reduce((s,x)=>s+x.dur,0)/60)]),[null,null,null,null,null,null,null,null,'0.0'])});
     k.gap();k.head(['Per jenis pekerjaan','Jumlah']);KKIND.forEach(j=>{const n=list.filter(x=>x.kind===j).length;if(n)k.row([j,n])});
+    if(ttd){const o=[...new Set(list.map(x=>x.by).filter(Boolean))],ws=wb.getWorksheet('Rekap Bulan');ttdXlsx(ws,ws.rowCount+1,1,7,o.length===1?o[0]:'')}
     addTable(wb,'Semua Pekerjaan','Pekerjaan SARPRAS · '+monthName(ym),sub+' · '+list.length+' pekerjaan',LCOLS,list);
     wk.forEach(w=>{const l=inW(list,w);if(l.length)addTable(wb,'Minggu '+w.n,'Pekerjaan · '+w.label,sub+' · '+l.length+' pekerjaan',LCOLS,l)});
     return wb},'pekerjaan-sarpras-'+ym+'.xlsx');
@@ -1566,12 +1566,51 @@ async function exportAssetMonth(ym){
     addTable(wb,'Perubahan Bulan Ini','Perubahan Aset · '+monthName(ym),sub+' · '+ev.length+' perubahan',ECOLS,ev);
     return wb},'aset-sarpras-'+ym+'.xlsx');
 }
-let xKind='log';
-const xFmt=()=>(document.querySelector('input[name="x_fmt"]:checked')||{}).value||'xlsx';
-function openExport(kind){xKind=kind;$('#xTitle').textContent=kind==='log'?'Ekspor · Catatan pekerjaan':'Ekspor · Aset';$('#x_month').value=dayKey(Date.now()).slice(0,7);document.querySelector('input[name="x_fmt"][value="xlsx"]').checked=true;$('#x_fullw').hidden=true;$('#xDlg').showModal()}
-document.querySelectorAll('input[name="x_fmt"]').forEach(r=>{r.onchange=()=>{$('#x_fullw').hidden=xFmt()!=='docx'}});
+let xKind='log',xJenis='h';
+const xFmt=()=>(document.querySelector('input[name="x_fmt"]:checked')||{}).value||'docx';
+function xRentang(){
+  if(xJenis==='h'){const k=$('#x_day').value;return k?[k,k]:null}
+  let a=$('#w_a').value,b=$('#w_b').value;if(!a||!b)return null;return a>b?[b,a]:[a,b];
+}
+function xSegar(){
+  const log=xKind==='log',j=log?xJenis:'b',rapat=j==='m'&&$('#x_rapat').checked,f=xFmt();
+  $('#xJenis').hidden=!log;$('#xH').hidden=j!=='h';$('#xW').hidden=j!=='m';$('#xB').hidden=j!=='b';
+  document.querySelectorAll('[data-xj]').forEach(c=>c.classList.toggle('on',c.dataset.xj===j));
+  const hr=$('#x_day').value,hi=dayKey(Date.now());
+  document.querySelectorAll('[data-hr]').forEach(c=>c.classList.toggle('on',hr===geser(hi,-+c.dataset.hr)));
+  const[ms,me]=weekKeys();
+  document.querySelectorAll('[data-mg]').forEach(c=>c.classList.toggle('on',$('#w_a').value===geser(ms,-7*+c.dataset.mg)&&$('#w_b').value===geser(me,-7*+c.dataset.mg)));
+  $('#xInfo').textContent=!log?'Pilih bulan dan format. Laporan berisi rekap bulanan, rekap tiap minggu, dan rincian lengkapnya.':j==='h'?'Daftar pekerjaan pada satu hari, lengkap dengan rincian, petugas, status, dan foto.':j==='m'?(rapat?'Gabungan pekerjaan, tiket, aset, dan perawatan untuk rapat dengan pimpinan.':'Rekap per hari dan rincian pekerjaan dalam satu minggu.'):'Rekap bulanan, rekap tiap minggu, dan rincian lengkapnya.';
+  $('#x_ttdw').hidden=!log||rapat;$('#x_fullw').hidden=f!=='docx'||rapat;
+  const ada=$('#xAda'),go=$('#xGo');ada.hidden=!log||j==='b'||rapat;go.disabled=false;
+  if(!ada.hidden){
+    const r=xRentang(),n=r?D.log.filter(x=>{const k=dayKey(x.at);return k>=r[0]&&k<=r[1]}).length:0;
+    ada.textContent=!r?'Isi tanggalnya dulu.':n?n+' catatan pekerjaan akan masuk laporan.':'Belum ada catatan pekerjaan pada '+(j==='h'?'tanggal':'periode')+' ini.';
+    ada.style.color=n?'var(--ok)':'var(--warn)';go.disabled=!n;
+  }
+}
+function pilihMinggu(mundur){const[a,b]=weekKeys();$('#w_a').value=geser(a,-7*mundur);$('#w_b').value=geser(b,-7*mundur);xSegar()}
+function openExport(kind){
+  xKind=kind;xJenis='h';const hi=dayKey(Date.now()),[a,b]=weekKeys();
+  $('#xTitle').textContent=kind==='log'?'Laporan pekerjaan':'Ekspor · Aset';
+  $('#x_day').value=hi;$('#w_a').value=a;$('#w_b').value=b;$('#x_month').value=hi.slice(0,7);$('#x_rapat').checked=false;
+  document.querySelector('input[name="x_fmt"][value="'+(kind==='log'?'docx':'xlsx')+'"]').checked=true;
+  xSegar();$('#xDlg').showModal();
+}
+document.querySelectorAll('input[name="x_fmt"]').forEach(r=>{r.onchange=xSegar});
+document.querySelectorAll('[data-xj]').forEach(c=>c.onclick=()=>{xJenis=c.dataset.xj;xSegar()});
+document.querySelectorAll('[data-hr]').forEach(c=>c.onclick=()=>{$('#x_day').value=geser(dayKey(Date.now()),-+c.dataset.hr);xSegar()});
+document.querySelectorAll('[data-mg]').forEach(c=>c.onclick=()=>pilihMinggu(+c.dataset.mg));
+['#x_day','#w_a','#w_b','#x_rapat'].forEach(x=>{$(x).onchange=xSegar});
 $('#xCancel').onclick=()=>$('#xDlg').close();
-$('#xForm').onsubmit=e=>{e.preventDefault();const ym=$('#x_month').value||dayKey(Date.now()).slice(0,7),f=xFmt(),full=$('#x_full').checked;$('#xDlg').close();xKind==='log'?(f==='docx'?exportLogDocx(ym,full):exportLog(ym)):(f==='docx'?exportAssetDocx(ym,full):exportAssetMonth(ym))};
+$('#xForm').onsubmit=e=>{
+  e.preventDefault();const f=xFmt(),full=$('#x_full').checked,ttd=$('#x_ttd').checked,ym=$('#x_month').value||dayKey(Date.now()).slice(0,7);
+  if(xKind!=='log'){$('#xDlg').close();return f==='docx'?exportAssetDocx(ym,full):exportAssetMonth(ym)}
+  if(xJenis==='b'){$('#xDlg').close();return f==='docx'?exportLogDocx(ym,full,ttd):exportLog(ym,ttd)}
+  const r=xRentang();if(!r)return;$('#xDlg').close();
+  if(xJenis==='m'&&$('#x_rapat').checked)return f==='docx'?mingguDocx(r[0],r[1]):mingguXlsx(r[0],r[1]);
+  const harian=xJenis==='h';f==='docx'?periodeDocx(r[0],r[1],harian,full,ttd):periodeXlsx(r[0],r[1],harian,ttd);
+};
 $('#kcsv').onclick=()=>openExport('log');$('#acsv').onclick=()=>openExport('aset');
 
 /* ===== Topologi jaringan: peta perangkat + status dari program pemantau di server klinik ===== */
@@ -1800,11 +1839,11 @@ async function saveDoc(d,body,title,file){
   try{await DL.save({filename:file,data:blob});toast('File Word siap')}catch(e){if(!e||e.code!=='declined')toast('Gagal mengunduh file')}
 }
 const WRAP=async fn=>{try{await fn()}catch(e){console.error(e);toast('Gagal membuat file Word. Coba lagi tanpa foto resolusi penuh.')}finally{PHC.clear()}};
-async function exportLogDocx(ym,full){
+async function exportLogDocx(ym,full,ttd){
   await WRAP(async()=>{
     const list=D.log.filter(x=>inMonth(x.at,ym)).sort((a,b)=>a.at-b.at),wk=weeksOf(ym),pm=await photoMap(list.map(x=>x.ph),full),d=newDoc(),body=[];
     const M3=MON[+ym.slice(5)-1].slice(0,3),inW=(l,w)=>l.filter(x=>dnum(x.at)>=w.s&&dnum(x.at)<=w.e),cs=(l,s)=>l.filter(x=>x.status===s).length,hr=l=>rnd1(l.reduce((s,x)=>s+x.dur,0)/60);
-    reportHead(d,body,'Laporan Pekerjaan SARPRAS',monthName(ym));
+    reportHead(d,body,'Laporan Bulanan Pekerjaan SARPRAS',monthName(ym));
     body.push(H1('Ringkasan bulan'));
     body.push(kvTbl([['Total pekerjaan',String(list.length)]].concat(STAT.map(s=>[s,String(cs(list,s))]),[['Bidang IT',String(list.filter(x=>x.fd==='IT').length)],['Bidang GA (sarana & umum)',String(list.filter(x=>x.fd==='GA').length)],['Hari dengan catatan',String(new Set(list.map(x=>dayKey(x.at))).size)],['Total durasi tercatat',hr(list)+' jam']])));
     body.push(H1('Rekap per minggu'));
@@ -1827,6 +1866,7 @@ async function exportLogDocx(ym,full){
         body.push(wTbl(rows,[2200,TW-2200]));body.push(wP('',{after:160}));
       });
     });
+    if(ttd){const o=[...new Set(list.map(x=>x.by).filter(Boolean))];body.push(ttdWord(o.length===1?o[0]:''))}
     await saveDoc(d,body,'Laporan Pekerjaan SARPRAS · '+monthName(ym),'laporan-pekerjaan-sarpras-'+ym+'.docx');
   });
 }
@@ -1911,15 +1951,99 @@ function isiPetugas(){
 
 /* ===== Laporan mingguan gabungan ===== */
 const geser=(k,h)=>dayKey(dms(k)+h*DAY+12*36e5);
-function pilihMinggu(mundur){const[a,b]=weekKeys();$('#w_a').value=geser(a,-7*mundur);$('#w_b').value=geser(b,-7*mundur);document.querySelectorAll('[data-mg]').forEach(c=>c.classList.toggle('on',+c.dataset.mg===mundur))}
-$('#wkBtn').onclick=()=>{pilihMinggu(0);$('#wDlg').showModal()};
-$('#wCancel').onclick=()=>$('#wDlg').close();
-document.querySelectorAll('[data-mg]').forEach(c=>c.onclick=()=>pilihMinggu(+c.dataset.mg));
-['#w_a','#w_b'].forEach(x=>$(x).onchange=()=>document.querySelectorAll('[data-mg]').forEach(c=>c.classList.remove('on')));
-$('#wForm').onsubmit=e=>{
-  e.preventDefault();let a=$('#w_a').value,b=$('#w_b').value;if(!a||!b)return toast('Isi tanggal awal dan akhir');if(a>b)[a,b]=[b,a];
-  const f=document.querySelector('input[name="w_fmt"]:checked').value;$('#wDlg').close();f==='docx'?mingguDocx(a,b):mingguXlsx(a,b);
-};
+/* ===== Laporan harian & mingguan catatan pekerjaan ===== */
+const lamaTxt=m=>!m?'–':(m>=60?Math.floor(m/60)+' jam ':'')+(m%60?m%60+' mnt':'').trim();
+const belumTuntas=x=>x.status==='Proses'||x.status==='Pending';
+const tglPanjang=ms=>new Date(ms).toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',year:'numeric'});
+const metaKerja=x=>[x.fd,x.kind,x.dur?lamaTxt(x.dur).trim():'',x.assetCode?'Aset '+x.assetCode:'',x.tkt?'Tiket '+x.tkt:''].filter(Boolean).join(' · ');
+function dataPeriode(a,b,harian){
+  const list=D.log.filter(x=>{const k=dayKey(x.at);return k>=a&&k<=b}).sort((x,y)=>x.at-y.at);
+  const sisa=D.log.filter(x=>dayKey(x.at)<a&&belumTuntas(x)).sort((x,y)=>x.at-y.at);
+  const org=[...new Set(list.map(x=>x.by).filter(Boolean))];
+  const hari=[];for(let k=a,i=0;k<=b&&i<62;k=geser(k,1),i++){const l=list.filter(x=>dayKey(x.at)===k);hari.push({k,l})}
+  const selesai=list.filter(x=>x.status==='Selesai').length,belum=list.filter(belumTuntas).length,menit=list.reduce((s,x)=>s+(x.dur||0),0);
+  return{list,sisa,org,hari,selesai,belum,menit,lain:list.length-selesai-belum,
+    judul:harian?'Laporan Harian Pekerjaan SARPRAS':'Laporan Mingguan Pekerjaan SARPRAS',
+    periode:harian?dayLabel(a):fd(dms(a))+' – '+fd(dms(b)),
+    file:harian?'laporan-harian-sarpras-'+a:'laporan-pekerjaan-mingguan-sarpras-'+a+'-sd-'+b};
+}
+/* kolom tanda tangan */
+function ttdWord(nama){
+  const p=t=>`<w:p><w:pPr><w:keepNext/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>${wR(t,{sz:20})}</w:p>`;
+  const kol=(atas,judul,n)=>wTc(p(atas)+p(judul)+p(' ')+p(' ')+p(' ')+p('( '+(n||'........................................')+' )'),TW/2);
+  return `<w:p><w:pPr><w:keepNext/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:p><w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${TW/2}"/><w:gridCol w:w="${TW/2}"/></w:tblGrid>${wTr([kol(' ','Mengetahui,',''),kol('Medan, '+tglPanjang(Date.now()),'Dibuat oleh,',nama)])}</w:tbl>`;
+}
+function ttdXlsx(ws,r,kiri,kanan,nama){
+  const tulis=(baris,c,v)=>{const x=ws.getCell(baris,c);x.value=v;x.alignment={horizontal:'center',vertical:'middle'}};
+  tulis(r+1,kanan,'Medan, '+tglPanjang(Date.now()));tulis(r+2,kiri,'Mengetahui,');tulis(r+2,kanan,'Dibuat oleh,');
+  tulis(r+6,kiri,'( .............................. )');tulis(r+6,kanan,'( '+(nama||'..............................')+' )');
+}
+/* tabel rincian di Word: satu baris per pekerjaan */
+const LRINCI=[500,760,4828,1300,1150,1100];
+function tabelRinci(list){
+  const kop=wTr(['No','Jam','Uraian pekerjaan','Lokasi','Petugas','Status'].map((h,i)=>wTc(wP(wR(h,{b:1,color:'FFFFFF',sz:18}),{jc:i===2?'left':'center',after:0}),LRINCI[i],{fill:'1D3B85',va:'center'})),{head:1});
+  const sel=(t,i,o)=>wTc(wP(wR(t,{sz:18,b:o&&o.b}),{jc:i===3||i===4?'left':'center',after:0}),LRINCI[i],o);
+  const baris=list.map((x,n)=>{
+    const uraian=wP(wT(x.title,{b:1,sz:20}),{after:x.detail?30:10})+(x.detail?wP(wT(x.detail,{sz:18}),{after:30}):'')+wP(wR(metaKerja(x),{sz:16,color:'5A6785'}),{after:0});
+    return wTr([sel(String(n+1),0),sel(hm(x.at),1),wTc(uraian,LRINCI[2]),sel(x.loc||'–',3),sel(x.by||'–',4),sel(x.status,5,{fill:STFILL[x.status],b:1})]);
+  });
+  return wTbl([kop].concat(baris),LRINCI)+wP('',{after:80});
+}
+async function periodeDocx(a,b,harian,full,ttd){
+  await WRAP(async()=>{
+    const d=dataPeriode(a,b,harian),pm=await photoMap(d.list.map(x=>x.ph),full),doc=newDoc(),body=[];
+    body.push(wP(wR(d.judul),{style:'Title'}));
+    body.push(wP(wR(harian?d.periode:'Periode '+d.periode,{sz:24,color:'5A6785'}),{after:20,jc:'center'}));
+    body.push(wP(wR('Dicetak '+stampTxt(),{sz:18,i:1,color:'5A6785'}),{after:200,jc:'center'}));
+    const angka=[['Total pekerjaan',d.list.length],['Selesai',d.selesai],['Proses / pending',d.belum],['Durasi tercatat',lamaTxt(d.menit).trim()]],lk=[2409,2409,2410,2410];
+    body.push(wTbl([wTr(angka.map(([k,v],i)=>wTc(wP(wR(String(v),{b:1,sz:30,color:'1D3B85'}),{jc:'center',after:0})+wP(wR(k,{sz:17,color:'5A6785'}),{jc:'center',after:0}),lk[i],{fill:'F4F6FB'})))],lk));
+    if(d.lain)body.push(wP(wR('Termasuk '+d.lain+' pekerjaan terjadwal atau dibatalkan.',{sz:17,i:1,color:'5A6785'}),{before:40,after:0}));
+    if(!harian){
+      body.push(H1('Rekap per hari'));
+      body.push(gridTbl(['Hari, tanggal','Total','Selesai','Proses / pending','Durasi'],d.hari.map(h=>[dayLabel(h.k),String(h.l.length),String(h.l.filter(x=>x.status==='Selesai').length),String(h.l.filter(belumTuntas).length),lamaTxt(h.l.reduce((s,x)=>s+(x.dur||0),0)).trim()]),[4038,1100,1100,1900,1500],['l','c','c','c','c']));
+    }
+    body.push(H1('Rincian pekerjaan'));
+    if(harian)body.push(tabelRinci(d.list));
+    else d.hari.forEach(h=>{if(h.l.length){body.push(H2(dayLabel(h.k)));body.push(tabelRinci(h.l))}});
+    if(d.sisa.length){
+      body.push(H1('Belum tuntas dari hari sebelumnya'));
+      body.push(gridTbl(['Tanggal','Pekerjaan','Petugas','Status'],d.sisa.map(x=>[fd(x.at),x.title+(x.loc?' ('+x.loc+')':''),x.by||'–',x.status]),[1400,5238,1700,1300],['l','l','l','c']));
+    }
+    /* foto ditata tiga per baris dengan keterangan, agar laporan tetap ringkas */
+    const foto=[];
+    (harian?[{l:d.list}]:d.hari).forEach(h=>h.l.forEach((x,i)=>x.ph.forEach(p=>{const g=pm.get(p.id);if(g)foto.push({g,t:(harian?'':fd(x.at)+' · ')+'No. '+(i+1)+' · '+x.title})})));
+    if(foto.length){
+      body.push(H1('Dokumentasi'));
+      const lb=[3212,3213,3213],baris=[];
+      for(let i=0;i<foto.length;i+=3)baris.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${lb.map((w,j)=>{const f=foto[i+j];if(!f)return wTc('<w:p/>',w);const k=Math.min(1700000/f.g.w,1275000/f.g.h);return wTc(wP(doc.img(f.g,Math.round(f.g.w*k),Math.round(f.g.h*k)),{jc:'center',after:30})+wP(wR(f.t,{sz:16,color:'5A6785'}),{jc:'center',after:40}),w)}).join('')}</w:tr>`);
+      body.push(`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${lb.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${baris.join('')}</w:tbl>`);
+    }
+    if(ttd)body.push(ttdWord(d.org.length===1?d.org[0]:''));
+    await saveDoc(doc,body,d.judul+' · '+d.periode,d.file+'.docx');
+  });
+}
+async function periodeXlsx(a,b,harian,ttd){
+  if(!(await loadExcel()))return toast('Fitur Excel gagal dimuat, periksa koneksi internet');
+  const d=dataPeriode(a,b,harian);await prepCollages(d.list);
+  const ringkas=d.list.length+' pekerjaan · '+d.selesai+' selesai · '+d.belum+' proses/pending · durasi '+lamaTxt(d.menit).trim(),sub=d.periode+' · '+ringkas;
+  const kol=[{h:'No',w:5,a:'center',v:(x,n)=>n+1}].concat(harian?[]:[{h:'Tanggal',w:13,f:DO,v:x=>WIB(x.at)}],[
+    {h:'Jam',w:8,a:'center',v:x=>hm(x.at)},{h:'Pekerjaan',w:34,v:x=>x.title},{h:'Rincian',w:46,v:x=>x.detail},{h:'Bidang dan jenis',w:22,v:x=>[x.fd,x.kind,x.assetCode?'Aset '+x.assetCode:'',x.tkt?'Tiket '+x.tkt:''].filter(Boolean).join(' · ')},
+    {h:'Lokasi',w:18,v:x=>x.loc},{h:'Petugas',w:18,v:x=>x.by},{h:'Status',w:12,a:'center',v:x=>x.status,fill:F_KST},{h:'Durasi (mnt)',w:10,a:'center',v:x=>x.dur||null}],
+    d.list.some(x=>x.ph.length)?[{h:'Foto',w:38,a:'center',va:'bottom',v:x=>x.ph.length?x.ph.length+' foto':'',img:x=>x._cg}]:[]);
+  const nama=d.org.length===1?d.org[0]:'',kp=kol.findIndex(c=>c.h==='Petugas')+1;
+  await buildSave(logo=>{
+    const wb=mkWb(logo);
+    if(!harian){
+      const k=kit(wb,d.judul,sub,[42,14,14,18,18],'Rekap per hari');
+      k.head(['Hari, tanggal','Total','Selesai','Proses / pending','Durasi (mnt)']);
+      d.hari.forEach(h=>k.row([dayLabel(h.k),h.l.length,h.l.filter(x=>x.status==='Selesai').length,h.l.filter(belumTuntas).length,h.l.reduce((s,x)=>s+(x.dur||0),0)]));
+    }
+    const nm=harian?'Laporan Harian':'Rincian';
+    addTable(wb,nm,d.judul,sub,kol,d.list);
+    if(ttd)ttdXlsx(wb.getWorksheet(nm),XHDR+d.list.length+1,kol.findIndex(c=>c.h==='Pekerjaan')+1,kp,nama);
+    if(d.sisa.length)addTable(wb,'Belum tuntas','Belum tuntas dari hari sebelumnya','Posisi saat dicetak '+stampTxt(),[{h:'No',w:5,a:'center',v:(x,n)=>n+1},{h:'Tanggal',w:14,f:DO,v:x=>WIB(x.at)},{h:'Pekerjaan',w:40,v:x=>x.title},{h:'Lokasi',w:20,v:x=>x.loc},{h:'Petugas',w:18,v:x=>x.by},{h:'Status',w:12,a:'center',v:x=>x.status,fill:F_KST}],d.sisa);
+    return wb},d.file+'.xlsx');
+}
 function dataMinggu(a,b){
   const dlm=ms=>!!ms&&dayKey(ms)>=a&&dayKey(ms)<=b,urut=(x,y)=>x.at-y.at,belumK=x=>x.status==='Proses'||x.status==='Pending';
   const ids=new Set(ALL.map(t=>t.id)),T=ALL.concat(AR.filter(t=>!ids.has(t.id)));
@@ -2145,7 +2269,7 @@ render();
     }
     db.doc('cfg/app').onSnapshot(c=>{CFG.ticketOpen=!c.exists||(c.data()||{}).ticketOpen!==false;render()},()=>{});
     render();
-    DL=await claude.use('downloads');if(DL)['#csv','#rcsv','#acsv','#mcsv','#kcsv','#ncsv','#wkBtn'].forEach(x=>{$(x).hidden=false})
+    DL=await claude.use('downloads');if(DL)['#csv','#rcsv','#acsv','#mcsv','#kcsv','#ncsv'].forEach(x=>{$(x).hidden=false})
   }catch(e){clearTimeout(timer);local()}
 })();
 </script>
