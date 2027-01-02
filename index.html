@@ -375,6 +375,27 @@ main{min-height:100vh}
 .mini .kosong{margin:auto;align-self:center;text-align:center;font-size:13px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){header{padding:10px 14px 8px}.top{gap:8px}.plate img{height:32px}}
+/* To-Do */
+form.tdadd{padding:14px;gap:10px;margin:0 0 6px}
+.tdbaris{display:flex;gap:8px}.tdbaris input{flex:1}
+.tdopsi{display:flex;flex-wrap:wrap;gap:10px}.tdopsi>div{flex:1 1 120px;max-width:190px}.tdopsi label{margin-bottom:3px}
+.tdlain summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--pri);padding:4px 0}.tdlain[open] summary{margin-bottom:8px}.tdlain .two{margin-bottom:10px}
+.tdh{margin:18px 0 8px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.tdh button{display:inline-flex;gap:8px;align-items:center;background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;font-weight:700;color:var(--ink);font-size:14px}
+.tdh button .chev{transition:transform .2s}.tdh button[aria-expanded="true"] .chev{transform:rotate(45deg)}
+.td{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:8px 12px 8px 2px;margin-bottom:8px;box-shadow:var(--sh)}
+.td.telat{border-left-color:var(--bad)}
+.tdcek{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer}.tdcek input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--pri);cursor:pointer}
+.tdisi>b{display:block;padding-top:10px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}.td.beres .tdisi>b{text-decoration:line-through;color:var(--mut)}
+.tdisi .row{margin-top:5px}
+.tdc{margin:6px 0 2px;font-size:13.5px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
+.tdaksi{display:flex;gap:6px;padding-top:3px}
+.td+.tdh,.tdlagi{margin-top:18px}
+#tdRules pre{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}#tdRules code{overflow-wrap:anywhere}
+.tab .tp{display:none}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(8,1fr)}.tab .tl{display:none}.tab .tp{display:inline}}
+@media(max-width:360px){.tab i{left:auto;right:0}}
+@media(max-width:560px){.tdopsi>div{flex-basis:140px}.td{grid-template-columns:44px minmax(0,1fr);padding-right:10px}.tdaksi{grid-column:2;padding:8px 0 2px}}
 </style>
 </head>
 <body>
@@ -451,6 +472,33 @@ main{min-height:100vh}
    </div>
   </section>
 
+  <section id="pTodo" hidden><h2 class="sr">Daftar tugas</h2>
+   <div class="card" id="tdRules" hidden style="margin-top:18px">
+    <h2>Satu langkah lagi: izinkan data To-Do di Firebase</h2>
+    <p>Database menolak menyimpan data To-Do karena aturan keamanannya belum mengenal menu ini. Data lain tidak terpengaruh. Cukup dilakukan sekali:</p>
+    <ol class="blang"><li>Buka <b>console.firebase.google.com</b>, pilih proyek <b>helpdesk-sarpras</b>.</li><li>Buka <b>Firestore Database</b>, lalu tab <b>Rules</b>.</li><li>Cari baris <code>match /databases/{database}/documents {</code></li><li>Tempel teks di bawah ini tepat di bawah baris itu. Jangan hapus aturan lain.</li><li>Klik <b>Publish</b>, tunggu sekitar satu menit, lalu tekan <b>Muat ulang</b>.</li></ol>
+    <pre id="tdKode"></pre>
+    <div class="row" style="gap:8px"><button type="button" class="btn" id="tdSalin">Salin teks</button><button type="button" class="btn ghost" id="tdReload">Muat ulang</button></div>
+   </div>
+   <div class="card" id="tdGagal" hidden style="margin-top:18px"><p style="margin:0 0 10px">Daftar tugas gagal dimuat. Periksa koneksi internet, lalu muat ulang.</p><button type="button" class="btn ghost" id="tdReload2">Muat ulang</button></div>
+   <div id="tdBody">
+    <form id="tdAdd" class="card tdadd" novalidate>
+     <div class="tdbaris"><label class="sr" for="td_judul">Tugas baru</label><input id="td_judul" maxlength="120" placeholder="Tugas baru…" autocomplete="off" enterkeyhint="done"><button class="btn">Tambah</button></div>
+     <div class="tdopsi">
+      <div><label for="td_tgl">Tanggal</label><input id="td_tgl" type="date"></div>
+      <div><label for="td_prio">Prioritas</label><select id="td_prio"></select></div>
+      <div><label for="td_fd">Bidang</label><select id="td_fd"><option value="GA">GA</option><option value="IT">IT</option></select></div>
+     </div>
+     <details class="tdlain" id="td_lain"><summary>Jenis pekerjaan dan catatan</summary>
+      <div><label for="td_jenis">Jenis pekerjaan</label><select id="td_jenis"></select></div>
+      <div style="margin-top:10px"><label for="td_cat">Catatan</label><textarea id="td_cat" rows="2" maxlength="800"></textarea></div>
+     </details>
+     <p class="meta" style="margin:0">Tekan Enter untuk menambah. Tugas yang dicentang otomatis tercatat di tab Pekerjaan.</p>
+    </form>
+    <div id="tdList"></div>
+   </div>
+  </section>
+
   <section id="pTiket" hidden>
    <div class="stats">
     <div class="st"><b id="sTotal">0</b><span>Total tiket</span></div>
@@ -484,7 +532,7 @@ main{min-height:100vh}
 
   <section id="pArsip" hidden>
    <div class="card bak"><h2>Cadangan data</h2>
-    <p class="meta">Simpan semua data (tiket, arsip, aset, barang masuk/keluar, pekerjaan, perawatan, peta jaringan, dan foto) ke satu file, lalu taruh di tempat aman, misalnya Google Drive kantor. File ini berisi data klinik, jangan dibagikan sembarangan.</p>
+    <p class="meta">Simpan semua data (tiket, arsip, aset, barang masuk/keluar, pekerjaan, To-Do, perawatan, peta jaringan, dan foto) ke satu file, lalu taruh di tempat aman, misalnya Google Drive kantor. File ini berisi data klinik, jangan dibagikan sembarangan.</p>
     <p class="meta" id="bakInfo"></p>
     <div class="row" style="gap:8px"><button type="button" class="btn" id="bak" data-ic="download">Unduh cadangan</button><button type="button" class="btn ghost" id="pul" data-ic="undo">Pulihkan dari cadangan</button><input type="file" id="pulFile" accept=".json,application/json" hidden></div>
    </div>
@@ -688,6 +736,15 @@ main{min-height:100vh}
   <p class="meta" style="margin:0">Saat mencetak file PDF, pilih ukuran asli (Actual size / 100%) agar ukuran tag tepat.</p>
   <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="tgNo">Batal</button><button type="button" class="btn" id="tgGo">Unduh PDF tag</button></div></form></dialog>
 <dialog id="sqDlg" aria-labelledby="sqDlg_h" class="kecil"><form method="dialog" novalidate><h2 id="sqDlg_h" tabindex="-1" autofocus style="outline:0">Hasil pindai tag</h2><div id="sq_isi"></div><div class="fa" id="sq_fa" style="gap:8px"></div></form></dialog>
+<dialog id="tdDlg" aria-labelledby="tdDlg_h" class="kecil"><form id="tdForm" method="dialog" novalidate><h2 id="tdDlg_h">Ubah tugas</h2>
+  <div><label for="te_judul">Tugas *</label><input id="te_judul" maxlength="120"></div>
+  <div class="two"><div><label for="te_tgl">Tanggal</label><input id="te_tgl" type="date"></div><div><label for="te_prio">Prioritas</label><select id="te_prio"></select></div></div>
+  <div class="two"><div><label for="te_fd">Bidang</label><select id="te_fd"><option value="GA">GA</option><option value="IT">IT</option></select></div><div><label for="te_jenis">Jenis pekerjaan</label><select id="te_jenis"></select></div></div>
+  <div><label for="te_cat">Catatan</label><textarea id="te_cat" rows="3" maxlength="800"></textarea></div>
+  <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="teNo">Batal</button><button class="btn" id="teGo">Simpan</button></div></form></dialog>
+<dialog id="tkDlg" aria-labelledby="tkDlg_h" class="kecil"><form method="dialog"><h2 id="tkDlg_h">Kapan tugas ini dikerjakan?</h2><p class="meta" id="tkNama" style="margin:0;font-size:14px;overflow-wrap:anywhere"></p>
+  <p class="meta" style="margin:0">Tanggal ini dipakai untuk catatan di tab Pekerjaan.</p>
+  <div class="fa" style="gap:8px"><button class="btn ghost" value="">Batal</button><button class="btn ghost" value="lalu" id="tkLalu">Kemarin</button><button class="btn" value="kini">Hari ini</button></div></form></dialog>
 <dialog id="cDlg" aria-labelledby="cTitle" class="kecil"><form method="dialog"><h2 id="cTitle"></h2><p class="meta" id="cMsg" style="margin:0;font-size:14px;overflow-wrap:anywhere"></p>
   <div class="fa" style="gap:8px"><button type="button" class="btn ghost" id="cNo">Batal</button><button type="button" class="btn" id="cYes">Hapus</button></div></form></dialog>
 <dialog id="sDlg" aria-labelledby="sDlg_h" class="kecil"><form id="sForm" method="dialog"><h2 id="sDlg_h">Tandai perawatan selesai</h2><p class="meta" id="sName" style="margin:0;font-size:14px;overflow-wrap:anywhere"></p>
@@ -846,7 +903,7 @@ const INTS=[[7,'Mingguan (7 hari)'],[14,'2 minggu'],[30,'Bulanan (30 hari)'],[90
 const PRE=[['Servis & cuci AC','GA',90],['Cek backup & server','IT',30],['Update antivirus & Windows','IT',30],['Cek APAR / pemadam','GA',180],['Bersihkan toren air','GA',90],['Cek UPS & kabel jaringan','IT',90]];
 const QR=['Sedang saya cek ya.','Saya menuju lokasi.','Sudah saya perbaiki, mohon dicek kembali.','Mohon info detail tambahan (lokasi/foto).'];
 const DAY=864e5,ME={id:'local',role:'user'};
-let ROLEKNOWN=false,afc='',afk='',afl='',aso='no',GATE=false,RAW={},ALL=[],AR=[],D={assets:[],maint:[],log:[],barang:[]},CFG={ticketOpen:true},db=null,first=true,loaded=false,fs='Semua',ft='Semua',sort='new',q='',aq='',rq='',tab='kerja',viewAs=null,N=[],unread=0,sound=true,AC=null,LATE=new Set(),MN=new Set(),OPEN=new Set(),DRAFT={},RIW=new Set();
+let ROLEKNOWN=false,afc='',afk='',afl='',aso='no',GATE=false,RAW={},ALL=[],AR=[],D={assets:[],maint:[],log:[],barang:[],todo:[]},CFG={ticketOpen:true},db=null,first=true,loaded=false,fs='Semua',ft='Semua',sort='new',q='',aq='',rq='',tab='kerja',viewAs=null,N=[],unread=0,sound=true,AC=null,LATE=new Set(),MN=new Set(),OPEN=new Set(),DRAFT={},RIW=new Set();
 try{sound=localStorage.getItem('hd_snd')!=='0'}catch(e){}
 let agr='kat';try{const v=localStorage.getItem('hd_agr');if(['kat','lok','kon','wkt',''].includes(v))agr=v}catch(e){}
 const isAdmin=()=>ME.role==='admin'&&viewAs!=='user';
@@ -920,15 +977,15 @@ function render(){
   if(!adm)renderUser();
   else{
     const lateM=D.maint.filter(m=>nextDue(m)<Date.now()).length,nr=ALL.filter(needReply).length;
-    $('#tabs').innerHTML=[['kerja',ic('clipboard')+' Pekerjaan',D.log.filter(x=>x.status==='Proses'||x.status==='Pending').length],['tiket',ic('ticket')+' Tiket',nr],['aset',ic('laptop')+' Aset',D.assets.filter(bad).length],['barang',ic('box')+' Barang',0],['jar',ic('network')+' Jaringan',netDown()],['rawat',ic('wrench')+' Perawatan',lateM],['arsip',ic('archive')+' Arsip',0]].map(([k,l,n])=>`<button class="tab ${k===tab?'on':''}"${k===tab?' aria-current="page"':''} data-t="${k}">${l}${n?`<i>${n}</i>`:''}</button>`).join('');
+    $('#tabs').innerHTML=[['kerja',ic('clipboard')+' <span class="tl">Pekerjaan</span><span class="tp">Kerja</span>',D.log.filter(x=>x.status==='Proses'||x.status==='Pending').length],['todo',ic('check')+' To-Do',tdAngka()],['tiket',ic('ticket')+' Tiket',nr],['aset',ic('laptop')+' Aset',D.assets.filter(bad).length],['barang',ic('box')+' Barang',0],['jar',ic('network')+' Jaringan',netDown()],['rawat',ic('wrench')+' <span class="tl">Perawatan</span><span class="tp">Rawat</span>',lateM],['arsip',ic('archive')+' Arsip',0]].map(([k,l,n])=>`<button class="tab ${k===tab?'on':''}"${k===tab?' aria-current="page"':''} data-t="${k}">${l}${n?`<i>${n}</i>`:''}</button>`).join('');
     $('#pKerja').classList.toggle('memuat',!logSiap);$('#pAset').classList.toggle('memuat',!asetSiap);
-    $('#pKerja').hidden=tab!=='kerja';$('#pJar').hidden=tab!=='jar';$('#pTiket').hidden=tab!=='tiket';$('#pArsip').hidden=tab!=='arsip';$('#pAset').hidden=tab!=='aset';$('#pRawat').hidden=tab!=='rawat';$('#pBarang').hidden=tab!=='barang';
-    tab==='kerja'?renderKerja():tab==='jar'?renderNet():tab==='tiket'?renderTiket():tab==='arsip'?renderArsip():tab==='aset'?renderAset():tab==='barang'?renderBarang():renderRawat();
+    $('#pKerja').hidden=tab!=='kerja';$('#pJar').hidden=tab!=='jar';$('#pTiket').hidden=tab!=='tiket';$('#pArsip').hidden=tab!=='arsip';$('#pAset').hidden=tab!=='aset';$('#pRawat').hidden=tab!=='rawat';$('#pBarang').hidden=tab!=='barang';$('#pTodo').hidden=tab!=='todo';
+    tab==='kerja'?renderKerja():tab==='todo'?renderTodo():tab==='jar'?renderNet():tab==='tiket'?renderTiket():tab==='arsip'?renderArsip():tab==='aset'?renderAset():tab==='barang'?renderBarang():renderRawat();
   }
   document.querySelectorAll('.tk').forEach(k=>{const th=k.querySelector('.thread');if(th){const o=sc[k.dataset.id];th.scrollTop=(!o||o[1])?th.scrollHeight:o[0]}});
   if(keep){const el=document.querySelector(`[data-id="${CSS.escape(keep.id)}"] [${keep.at}]`);if(el){el.value=keep.val;el.focus({preventScroll:true});try{el.setSelectionRange(keep.s,keep.s)}catch(e){}}}
 }
-$('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){tab=t.dataset.t;render();if(matchMedia('(max-width:760px)').matches)scrollTo(0,0);const sc=$('#p'+({kerja:'Kerja',tiket:'Tiket',aset:'Aset',barang:'Barang',jar:'Jar',rawat:'Rawat',arsip:'Arsip'})[tab]);sc.classList.remove('sec-in');void sc.offsetWidth;sc.classList.add('sec-in')}};
+$('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){tab=t.dataset.t;render();if(matchMedia('(max-width:760px)').matches)scrollTo(0,0);const sc=$('#p'+({kerja:'Kerja',todo:'Todo',tiket:'Tiket',aset:'Aset',barang:'Barang',jar:'Jar',rawat:'Rawat',arsip:'Arsip'})[tab]);sc.classList.remove('sec-in');void sc.offsetWidth;sc.classList.add('sec-in')}};
 
 /* Percakapan di dalam tiket */
 function chatHtml(t,canReply,admin){
@@ -3738,7 +3795,7 @@ $('#gxForm').onsubmit=e=>{
 };
 
 /* ===== Cadangkan & pulihkan. Pemulihan tidak pernah menghapus data. ===== */
-const KOL=['arsip','assets','log','maint','barang'],IDOK=/^[A-Za-z0-9_-]{1,128}$/,obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const KOL=['arsip','assets','log','maint','barang','todo','briefing'],IDOK=/^[A-Za-z0-9_-]{1,128}$/,obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const rapi=v=>Array.isArray(v)?v.map(rapi):obj(v)?Object.keys(v).sort().reduce((o,k)=>(o[k]=rapi(v[k]),o),{}):v;
 const sama=(a,b)=>JSON.stringify(rapi(a))===JSON.stringify(rapi(b));
 function fotoDari(docs){
@@ -3747,11 +3804,11 @@ function fotoDari(docs){
 }
 const semuaDoc=b=>[].concat(...Object.values(b.req).map(d=>Object.values((d&&d.items)||{})),...KOL.map(c=>Object.values(b[c])));
 async function bacaServer(){
-  const b={req:{},arsip:{},assets:{},log:{},maint:{},barang:{}};
+  const b={req:{},arsip:{},assets:{},log:{},maint:{},barang:{},todo:{},briefing:{}};
   for(const c of ['req'].concat(KOL)){
     let s;
     /* bila aturan Firebase untuk barang belum dipasang, data lain tetap bisa dicadangkan */
-    try{s=await db.collection(c).get()}catch(e){if(c==='barang'&&e&&e.code==='permission-denied')continue;throw e}
+    try{s=await db.collection(c).get()}catch(e){if(['barang','todo','briefing'].includes(c)&&e&&e.code==='permission-denied')continue;throw e}
     s.docs.forEach(d=>{b[c][d.id]=d.data()})}
   const n=await db.doc('net/topo').getServer();b.net=n.exists?String((n.data()||{}).json||''):'';return b;
 }
@@ -3785,7 +3842,7 @@ function bacaCadangan(teks){
 /* bandingkan isi file dengan isi server: apa yang hilang, apa yang berbeda */
 function susunRencana(b,k){
   const R={tambah:{},beda:{},lewati:0};
-  ['tiket','arsip','assets','log','maint','barang','perangkat','koneksi'].forEach(x=>{R.tambah[x]=[];R.beda[x]=[]});
+  ['tiket','arsip','assets','log','maint','barang','todo','briefing','perangkat','koneksi'].forEach(x=>{R.tambah[x]=[];R.beda[x]=[]});
   const aktif=new Map();for(const u in k.req)for(const id in (k.req[u].items||{}))aktif.set(id,k.req[u].items[id]);
   for(const u in b.req)for(const id in b.req[u].items){const v=b.req[u].items[id];
     if(aktif.has(id)){if(!sama(v,aktif.get(id)))R.beda.tiket.push({u,id,v})}else if(k.arsip[id])R.lewati++;else R.tambah.tiket.push({u,id,v})}
@@ -3796,7 +3853,7 @@ function susunRencana(b,k){
   bt.links.forEach(l=>{if(!adaL.has(kunci(l)))R.tambah.koneksi.push(l)});
   R.topo=kt;return R;
 }
-const NAMA={tiket:'tiket',arsip:'tiket arsip',assets:'aset',log:'catatan pekerjaan',maint:'jadwal perawatan',barang:'catatan barang',perangkat:'perangkat jaringan',koneksi:'koneksi jaringan'};
+const NAMA={tiket:'tiket',arsip:'tiket arsip',assets:'aset',log:'catatan pekerjaan',maint:'jadwal perawatan',barang:'catatan barang',todo:'tugas To-Do',briefing:'data briefing',perangkat:'perangkat jaringan',koneksi:'koneksi jaringan'};
 const daftarHitung=o=>Object.keys(o).filter(k=>o[k].length).map(k=>`<li>${o[k].length} ${NAMA[k]}</li>`).join('');
 const jumlah=o=>Object.values(o).reduce((s,a)=>s+a.length,0);
 let PUL=null;
@@ -3837,6 +3894,7 @@ $('#pulFile').onchange=async e=>{
     (nt?`<p>Akan ditambahkan karena belum ada di website:</p><ul>${daftarHitung(R.tambah)}</ul>`:'<p>Tidak ada data yang hilang: semua isi cadangan sudah ada di website.</p>')+
     (nb?`<p>Ada di keduanya tetapi isinya berbeda (dibiarkan apa adanya, kecuali dicentang di bawah):</p><ul>${daftarHitung(R.beda)}</ul>`:'')+
     (brgState==='tolak'&&Object.keys(b.barang).length?'<p class="meta" style="color:var(--warn)">Catatan barang belum bisa dipulihkan sebelum aturan Firebase untuk menu Barang dipasang.</p>':'')+
+    (tdState==='tolak'&&(Object.keys(b.todo).length||Object.keys(b.briefing).length)?'<p class="meta" style="color:var(--warn)">Data To-Do belum bisa dipulihkan sebelum aturan Firebase untuk menu To-Do dipasang.</p>':'')+
     (R.lewati?`<p class="meta">${R.lewati} tiket dilewati karena sudah dipindah antara daftar aktif dan arsip.</p>`:'')+
     '<p class="meta">Pemulihan tidak menghapus data apa pun.</p>';
   $('#rOver').checked=false;$('#rOverBox').hidden=!nb;$('#rOverTxt').textContent='Timpa juga '+nb+' data yang berbeda dengan isi cadangan. Perubahan setelah tanggal cadangan pada data itu akan hilang.';
@@ -3852,6 +3910,124 @@ $('#rGo').onclick=async()=>{
   }catch(er){console.error(er);$('#rInfo').innerHTML='<p style="color:var(--bad)">Pemulihan gagal. Periksa koneksi internet lalu coba lagi.</p>'}
   g.hidden=true;$('#rNo').disabled=false;PUL=null;
 };
+
+/* ===== To-Do =====
+   Satu dokumen di koleksi "todo" = satu tugas. Tugas yang dicentang dicatat di "log" dengan id tetap
+   "td-<id tugas>", sehingga tidak mungkin tercatat dua kali. */
+const ADMIN_SAJA=`  allow read, write: if request.auth != null
+    && exists(/databases/$(database)/documents/admins/$(request.auth.uid));`;
+const ATURAN_TODO=`match /todo/{id} {
+${ADMIN_SAJA}
+}
+match /briefing/{id} {
+${ADMIN_SAJA}
+}`;
+const TD_PRIO=['Urgent','Tinggi','Sedang','Rendah'];
+let tdState='muat',tdBuka=true,tdSemua=false,tdEdit=null,tdFokus=null,tdHari='';
+const tdSibuk=new Set();
+const tn=(id,x)=>({id,judul:teks(x.judul,120)||'(tanpa judul)',tgl:/^\d{4}-\d\d-\d\d$/.test(x.tgl)?x.tgl:dayKey(+x.createdAt||Date.now()),prio:TD_PRIO.includes(x.prio)?x.prio:'Sedang',
+  catatan:teks(x.catatan,800),fd:x.fd==='IT'?'IT':'GA',jenis:KKIND.includes(x.jenis)?x.jenis:'Lainnya',selesai:!!x.selesai,selesaiAt:+x.selesaiAt||0,createdAt:+x.createdAt||0});
+function tdKelompok(){
+  const h=dayKey(Date.now()),urut=(a,b)=>TD_PRIO.indexOf(a.prio)-TD_PRIO.indexOf(b.prio)||a.createdAt-b.createdAt,tglDulu=(a,b)=>a.tgl.localeCompare(b.tgl)||urut(a,b),belum=D.todo.filter(x=>!x.selesai);
+  return{telat:belum.filter(x=>x.tgl<h).sort(tglDulu),kini:belum.filter(x=>x.tgl===h).sort(urut),nanti:belum.filter(x=>x.tgl>h).sort(tglDulu),beres:D.todo.filter(x=>x.selesai).sort((a,b)=>b.selesaiAt-a.selesaiAt)};
+}
+function tdAngka(){const k=tdKelompok();return k.telat.length+k.kini.length}
+const tdTgl=t=>t===dayKey(Date.now())?'Hari ini':t===dayKey(Date.now()-DAY)?'Kemarin':t===dayKey(Date.now()+DAY)?'Besok':fd(dms(t));
+const tdKartu=(x,g)=>`<div class="td${g==='telat'?' telat':''}${x.selesai?' beres':''}" data-id="${esc(x.id)}">
+  <label class="tdcek"><input type="checkbox" data-cek ${x.selesai?'checked':''} aria-label="Selesai: ${esc(x.judul)}"></label>
+  <div class="tdisi"><b>${esc(x.judul)}</b><div class="row"><span class="pill" style="color:${PC[x.prio]}">${x.prio}</span><span class="pill" style="color:var(--${x.fd==='IT'?'it':'ga'})">${x.fd}</span>${g==='kini'?'':`<span class="meta">${x.selesai?'Selesai: '+tdTgl(dayKey(x.selesaiAt||Date.now())):tdTgl(x.tgl)}</span>`}</div>${x.catatan?`<p class="tdc">${esc(x.catatan)}</p>`:''}</div>
+  <div class="tdaksi"><button type="button" class="del arc" data-tubah aria-label="Ubah tugas: ${esc(x.judul)}">Ubah</button><button type="button" class="del" data-thapus aria-label="Hapus tugas: ${esc(x.judul)}">Hapus</button></div></div>`;
+function renderTodo(){
+  const tolak=tdState==='tolak',gagal=tdState==='gagal';
+  $('#tdRules').hidden=!tolak;$('#tdGagal').hidden=!gagal;$('#tdBody').hidden=tolak||gagal;
+  const tg=$('#td_tgl'),h=dayKey(Date.now());tdHari=h;
+  if(!tg.value||tg.value===tg._auto){tg.value=h;tg._auto=h}
+  if(tdState==='muat')return patchList($('#tdList'),skelItems());
+  const k=tdKelompok(),it=[],kepala=(id,nama,n)=>it.push({id:'_h'+id,html:`<h3 class="tdh">${nama} <span class="pill cnt">${n}</span></h3>`}),isi=(l,g)=>l.forEach(x=>it.push({id:x.id,html:tdKartu(x,g)}));
+  if(k.telat.length){kepala('telat','Terlambat',k.telat.length);isi(k.telat,'telat')}
+  kepala('kini','Hari ini',k.kini.length);
+  if(k.kini.length)isi(k.kini,'kini');else it.push({id:'_kosong',html:`<div class="empty">${D.todo.length?'Tidak ada tugas yang menunggu untuk hari ini.':'Belum ada tugas. Tulis tugas di atas, lalu tekan Enter.'}</div>`});
+  if(k.nanti.length){kepala('nanti','Mendatang',k.nanti.length);isi(k.nanti,'nanti')}
+  if(k.beres.length){
+    it.push({id:'_hberes',html:`<h3 class="tdh"><button type="button" data-tbuka aria-expanded="${tdBuka}"><span class="chev" aria-hidden="true"></span>Selesai <span class="pill cnt">${k.beres.length}</span></button></h3>`});
+    if(tdBuka){isi(tdSemua?k.beres:k.beres.slice(0,5),'beres');if(k.beres.length>5)it.push({id:'_lagi',html:`<button type="button" class="btn ghost tdlagi" data-tsemua>${tdSemua?'Tampilkan lebih sedikit':'Tampilkan semua ('+k.beres.length+')'}</button>`})}
+  }
+  patchList($('#tdList'),it);
+  if(tdFokus){const el=document.querySelector(`#tdList [data-id="${CSS.escape(tdFokus.id)}"] [data-cek]`);if(el&&el!==tdFokus.asal){el.focus({preventScroll:true});tdFokus=null}}
+}
+/* tugas yang lewat tanggal: tanyakan hari pengerjaannya, supaya catatan Pekerjaan (dan briefing) tidak salah hari */
+function tdKapan(x){return new Promise(jawab=>{
+  const d=$('#tkDlg');$('#tkNama').textContent=x.judul;$('#tkLalu').textContent=x.tgl===dayKey(Date.now()-DAY)?'Kemarin':fd(dms(x.tgl));
+  d.returnValue='';d.addEventListener('close',()=>jawab(d.returnValue||null),{once:true});d.showModal();
+})}
+/* catatan Pekerjaan dianggap sudah diedit bila pernah diubah atau diberi foto */
+const tdDiedit=v=>!!(v&&(v.updatedAt||(v.ph||[]).length));
+async function tdCentang(id,cek,kotak){
+  const x=D.todo.find(a=>a.id===id),balik=()=>{kotak.checked=!cek};
+  if(!x||tdSibuk.has(id))return balik();
+  if(navigator.onLine===false){balik();return toast('Tidak ada internet. Coba lagi setelah tersambung.')}
+  if(!logSiap){balik();return toast('Catatan pekerjaan masih dimuat, coba sebentar lagi.')}
+  tdSibuk.add(id);
+  if(document.activeElement===kotak)tdFokus={id,asal:kotak};
+  try{
+    const lref=db.doc('log/td-'+id),s=await lref.get(),ada=s.exists;
+    if(cek){
+      let at=ada?+s.data().at||Date.now():Date.now();
+      if(!ada){
+        if(x.tgl<dayKey(at)){const p=await tdKapan(x);if(!p){balik();return}if(p==='lalu')at=new Date(x.tgl+'T12:00:00+07:00').getTime()}
+        const now=Date.now(),by=petugasTerakhir()||infoTersimpan().pic;
+        await lref.set({title:x.judul,detail:x.catatan,fd:x.fd,kind:x.jenis,loc:'',assetId:'',assetCode:'',status:'Selesai',at,dur:0,tkt:'',ph:[],by,createdAt:now,doneAt:now});
+      }
+      await db.doc('todo/'+id).update({selesai:true,selesaiAt:at,updatedAt:Date.now()});
+      toast(ada?'Tugas selesai. Catatan di Pekerjaan sudah ada, jadi tidak dibuat lagi.':'Tugas selesai dan tercatat di Pekerjaan');
+    }else{
+      const simpan=ada&&tdDiedit(s.data());
+      if(ada&&!simpan)await lref.delete();
+      await db.doc('todo/'+id).update({selesai:false,selesaiAt:0,updatedAt:Date.now()});
+      toast(simpan?'Tugas dikembalikan. Catatan di Pekerjaan tetap disimpan karena sudah diedit.':ada?'Tugas dikembalikan, catatan di Pekerjaan ikut dihapus':'Tugas dikembalikan ke daftar');
+    }
+  }catch(e){console.error(e);balik();tdFokus=null;toast('Gagal menyimpan, coba lagi.')}
+  finally{tdSibuk.delete(id)}
+}
+$('#td_prio').innerHTML=$('#te_prio').innerHTML=TD_PRIO.map(p=>`<option>${p}</option>`).join('');$('#td_prio').value='Sedang';
+$('#td_jenis').innerHTML=$('#te_jenis').innerHTML=KKIND.map(k=>`<option>${k}</option>`).join('');$('#td_jenis').value='Lainnya';
+$('#tdAdd').onsubmit=async e=>{
+  e.preventDefault();const j=$('#td_judul'),judul=j.value.trim();if(!judul){j.focus();return toast('Tulis dulu tugasnya')}
+  const tg=$('#td_tgl'),v={judul,tgl:tg.value||dayKey(Date.now()),prio:$('#td_prio').value,catatan:$('#td_cat').value.trim(),fd:$('#td_fd').value,jenis:$('#td_jenis').value,selesai:false,selesaiAt:0,createdAt:Date.now()};
+  j.value='';$('#td_cat').value='';tg.value=tg._auto=dayKey(Date.now());$('#td_prio').value='Sedang';$('#td_fd').value='GA';$('#td_jenis').value='Lainnya';$('#td_lain').open=false;j.focus();
+  if(navigator.onLine===false)toast('Tidak ada internet. Tugas terkirim setelah tersambung, jangan tutup halaman dulu.');
+  try{await dbop.add('todo',v)}catch(er){console.error(er);if(!j.value)j.value=judul;toast('Gagal menyimpan tugas, coba lagi.')}
+};
+$('#tdList').addEventListener('change',e=>{if(e.target.matches('[data-cek]'))tdCentang(e.target.closest('.td').dataset.id,e.target.checked,e.target)});
+$('#tdList').addEventListener('click',e=>{
+  if(e.target.closest('[data-tbuka]')){tdBuka=!tdBuka;render();const b=$('#tdList [data-tbuka]');if(b)b.focus({preventScroll:true});return}
+  if(e.target.closest('[data-tsemua]')){tdSemua=!tdSemua;render();const b=$('#tdList [data-tsemua]');if(b)b.focus({preventScroll:true});return}
+  const el=e.target.closest('.td'),x=el&&D.todo.find(a=>a.id===el.dataset.id);if(!x)return;
+  if(e.target.closest('[data-thapus]'))konfirmasi('Hapus tugas ini?',x.judul+(x.selesai?'. Catatannya di tab Pekerjaan tetap ada.':''),'Hapus',()=>dbop.del('todo',x.id));
+  if(e.target.closest('[data-tubah]')){
+    tdEdit=x.id;const set=(k,v)=>{$('#te_'+k).value=v};
+    set('judul',x.judul);set('tgl',x.tgl);set('prio',x.prio);set('fd',x.fd);set('jenis',x.jenis);set('cat',x.catatan);$('#teGo').disabled=false;$('#tdDlg').showModal();
+  }
+});
+$('#teNo').onclick=()=>$('#tdDlg').close();
+$('#tdForm').onsubmit=async e=>{
+  e.preventDefault();const x=D.todo.find(a=>a.id===tdEdit),v=k=>$('#te_'+k).value.trim();
+  if(!x)return $('#tdDlg').close();
+  if(!v('judul'))return toast('Tugas tidak boleh kosong');
+  const p={judul:v('judul'),tgl:v('tgl')||x.tgl,prio:v('prio'),fd:v('fd'),jenis:v('jenis'),catatan:v('cat'),updatedAt:Date.now()};
+  $('#teGo').disabled=true;
+  if(await dbop.upd('todo',x.id,p)){
+    /* catatan Pekerjaan yang belum pernah disentuh ikut diperbarui, tanpa menandainya "diedit" */
+    if(x.selesai&&db)try{const r=db.doc('log/td-'+x.id),s=await r.get();if(s.exists&&!tdDiedit(s.data()))await r.update({title:p.judul,detail:p.catatan,fd:p.fd,kind:p.jenis})}catch(er){console.error(er);toast('Tugas tersimpan, tetapi catatan di Pekerjaan belum ikut diperbarui')}
+    $('#tdDlg').close();toast('Tugas diperbarui');
+  }
+  $('#teGo').disabled=false;
+};
+$('#tdKode').textContent=ATURAN_TODO;
+$('#tdSalin').onclick=async()=>{try{await navigator.clipboard.writeText(ATURAN_TODO);toast('Aturan disalin')}catch(e){const r=document.createRange();r.selectNodeContents($('#tdKode'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('Teks sudah dipilih, salin secara manual')}};
+$('#tdReload').onclick=$('#tdReload2').onclick=()=>location.reload();
+/* lewat tengah malam: kelompok Hari ini dan Terlambat disusun ulang */
+setInterval(()=>{if(tdHari&&dayKey(Date.now())!==tdHari)render()},30000);
 
 /* Data masuk + notifikasi */
 function onData(){
@@ -3904,6 +4080,7 @@ render();
       db.collection('arsip').onSnapshot(s=>{AR=s.docs.map(x=>norm(x.id,x.data()));render()},()=>{});
       db.collection('assets').onSnapshot(s=>{D.assets=s.docs.map(x=>an(Object.assign({id:x.id},x.data())));asetSiap=true;render();cekPindai()},()=>{asetSiap=true;render()});
       db.collection('log').onSnapshot(s=>{D.log=s.docs.map(x=>kn(Object.assign({id:x.id},x.data())));logSiap=true;render()},()=>{logSiap=true;render()});
+      db.collection('todo').onSnapshot(s=>{D.todo=s.docs.map(x=>tn(x.id,x.data()));tdState='ok';render()},e=>{tdState=e&&e.code==='permission-denied'?'tolak':'gagal';render()});
       db.collection('barang').onSnapshot(s=>{D.barang=s.docs.map(x=>bn(Object.assign({},x.data(),{id:x.id})));brgState='ok';render()},e=>{brgState=e&&e.code==='permission-denied'?'tolak':'gagal';render()});
       db.doc('net/topo').onSnapshot(s=>{const j=s.exists?(s.data()||{}).json:'',t=typeof j==='string'?j:'';if(NET.loaded&&t===NET.last)return;const o=parseTopo(t);NET.nodes=o.nodes;NET.links=o.links;NET.last=t;NET.loaded=true;if(!ndrag)render()},()=>{});
       db.doc('net/status').onSnapshot(s=>{const o=parseStatus(s.exists?String((s.data()||{}).json||''):''),prev=NET.st;NET.st=o;if(NET.loaded2&&monFresh())NET.nodes.forEach(n=>{if(n.mon===false||!n.ip)return;const a=prev.devices[n.id],b=o.devices[n.id];if(a&&b&&!!a.up!==!!b.up)notify(b.up?'Perangkat kembali online':'Perangkat offline',n.name+(n.ip?' ('+n.ip+')':''))});NET.loaded2=true;render()},()=>{});
