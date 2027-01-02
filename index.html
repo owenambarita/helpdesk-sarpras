@@ -396,6 +396,35 @@ form.tdadd{padding:14px;gap:10px;margin:0 0 6px}
 @media(max-width:760px){.tabs{grid-template-columns:repeat(8,1fr)}.tab .tl{display:none}.tab .tp{display:inline}}
 @media(max-width:360px){.tab i{left:auto;right:0}}
 @media(max-width:560px){.tdopsi>div{flex-basis:140px}.td{grid-template-columns:44px minmax(0,1fr);padding-right:10px}.tdaksi{grid-column:2;padding:8px 0 2px}}
+/* Briefing pagi */
+.tdviews{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tdviews .chip{min-height:40px}.tdviews small{font-size:11.5px;font-weight:600}
+.brkepala{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}.brkepala h3{margin:0;font-size:17px}
+.brgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media(min-width:900px){.brgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.brkirim{position:sticky;top:12px}}
+.brs+.brs{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.brs h4{margin:0;font-size:14.5px}.brs .meta{margin:2px 0 8px}
+.brbaris{list-style:none;margin:8px 0 0;padding:0}
+.brbaris li{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
+.autosz{flex:1;display:grid}
+.autosz::after{content:attr(data-v) " ";visibility:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.autosz>textarea,.autosz::after{grid-area:1/1;font:inherit;font-size:14px;line-height:1.5;padding:8px 12px;border:1px solid transparent;min-width:0}
+.autosz>textarea{resize:none;overflow:hidden;border-color:var(--line);min-height:40px}
+@media(max-width:760px){.autosz>textarea,.autosz::after{font-size:16px!important}}
+.bra{display:flex;gap:4px}
+.bra button{width:34px;height:40px;padding:0;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer;color:var(--ink);font-size:15px}
+.bra button:disabled{opacity:.35;cursor:default}.bra button[data-buang]{color:var(--bad)}
+form.brtambah{display:flex;gap:6px;padding:0;margin:0}.brtambah input{flex:1}
+.brchip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.brchip .chip{height:auto;min-height:36px;white-space:normal;text-align:left}
+.brh{margin:0 0 10px;font-size:14.5px}
+.brpesan{margin:0 0 10px;padding:12px 14px;background:var(--card2);border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto}
+.bract{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.bract .btn{flex:1 1 150px}
+a.btn{text-decoration:none}
+.brkirim>#brTandai{width:100%}
+.brlink{display:block;margin:10px auto 0;background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;cursor:pointer;min-height:32px;text-decoration:underline}
+@media(max-width:360px){.brbaris li{flex-wrap:wrap;margin-bottom:10px}.autosz{flex-basis:100%}.bra{margin-left:auto}.bra button{width:44px;height:34px}}
+#brAtur form{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 6px;align-items:center}#brAtur input{flex:1 1 180px;width:auto}
+#brSkill{list-style:none;margin:0 0 8px;padding:0}#brSkill li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.brriw{border-bottom:1px solid var(--line);padding:2px 0}.brriw summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:40px}.brriw .btn{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -474,13 +503,44 @@ form.tdadd{padding:14px;gap:10px;margin:0 0 6px}
 
   <section id="pTodo" hidden><h2 class="sr">Daftar tugas</h2>
    <div class="card" id="tdRules" hidden style="margin-top:18px">
-    <h2>Satu langkah lagi: izinkan data To-Do di Firebase</h2>
-    <p>Database menolak menyimpan data To-Do karena aturan keamanannya belum mengenal menu ini. Data lain tidak terpengaruh. Cukup dilakukan sekali:</p>
+    <h2>Satu langkah lagi: izinkan data To-Do dan Briefing di Firebase</h2>
+    <p>Database menolak menyimpan data To-Do dan Briefing karena aturan keamanannya belum mengenal menu ini. Data lain tidak terpengaruh. Cukup dilakukan sekali:</p>
     <ol class="blang"><li>Buka <b>console.firebase.google.com</b>, pilih proyek <b>helpdesk-sarpras</b>.</li><li>Buka <b>Firestore Database</b>, lalu tab <b>Rules</b>.</li><li>Cari baris <code>match /databases/{database}/documents {</code></li><li>Tempel teks di bawah ini tepat di bawah baris itu. Jangan hapus aturan lain.</li><li>Klik <b>Publish</b>, tunggu sekitar satu menit, lalu tekan <b>Muat ulang</b>.</li></ol>
     <pre id="tdKode"></pre>
     <div class="row" style="gap:8px"><button type="button" class="btn" id="tdSalin">Salin teks</button><button type="button" class="btn ghost" id="tdReload">Muat ulang</button></div>
    </div>
-   <div class="card" id="tdGagal" hidden style="margin-top:18px"><p style="margin:0 0 10px">Daftar tugas gagal dimuat. Periksa koneksi internet, lalu muat ulang.</p><button type="button" class="btn ghost" id="tdReload2">Muat ulang</button></div>
+   <div class="card" id="tdGagal" hidden style="margin-top:18px"><p style="margin:0 0 10px">Data To-Do dan Briefing gagal dimuat. Periksa koneksi internet, lalu muat ulang.</p><button type="button" class="btn ghost" id="tdReload2">Muat ulang</button></div>
+   <div class="tdviews" id="tdViews" role="group" aria-label="Tampilan">
+    <button type="button" class="chip" data-tv="todo">To-Do</button>
+    <button type="button" class="chip" data-tv="brief">Briefing Pagi <small id="brTanda"></small></button>
+   </div>
+   <div id="brBody" hidden>
+    <div id="brMuat"><div class="sk"></div><div class="sk"></div></div>
+    <div id="brIsi" hidden>
+     <div class="brkepala"><h3 id="brTgl"></h3><span class="pill" id="brStatus" role="status"></span></div>
+     <div class="brgrid">
+      <div class="card" id="brEditor"></div>
+      <div class="card brkirim">
+       <h3 class="brh">Pratinjau pesan</h3>
+       <pre class="brpesan" id="brTeks" tabindex="0" aria-label="Isi pesan"></pre>
+       <p class="meta" id="brTujuan" style="margin:0"></p>
+       <div class="bract"><a class="btn" id="brWa" target="_blank" rel="noopener">Kirim ke WhatsApp</a><button type="button" class="btn ghost" id="brSalin">Salin teks</button></div>
+       <p class="meta" id="brCatat" style="margin:0 0 8px"></p>
+       <button type="button" class="btn ghost" id="brTandai">Tandai sudah dikirim</button>
+       <button type="button" class="brlink" id="brSusun">Susun ulang dari data</button>
+      </div>
+     </div>
+     <details class="card" id="brAtur"><summary>Pengaturan: nomor HRD dan daftar skill</summary>
+      <label for="br_no">Nomor WhatsApp HRD</label>
+      <form id="brNoForm" novalidate><input id="br_no" type="tel" inputmode="tel" maxlength="24" placeholder="mis. 0812-3456-7890" autocomplete="off"><button class="btn">Simpan nomor</button></form>
+      <p class="meta" style="margin:0 0 14px">Kosongkan lalu simpan jika ingin memilih chat atau grup sendiri di WhatsApp.</p>
+      <label for="br_skill">Daftar skill yang dilatih</label>
+      <ul id="brSkill"></ul>
+      <form id="brSkillForm" novalidate><input id="br_skill" maxlength="160" placeholder="mis. Membuat dokumen laporan secara rapi" autocomplete="off"><button class="btn ghost">Tambah skill</button></form>
+     </details>
+     <details class="card" id="brRiw"><summary>Riwayat briefing</summary><div id="brRiwIsi"></div></details>
+    </div>
+   </div>
    <div id="tdBody">
     <form id="tdAdd" class="card tdadd" novalidate>
      <div class="tdbaris"><label class="sr" for="td_judul">Tugas baru</label><input id="td_judul" maxlength="120" placeholder="Tugas baru…" autocomplete="off" enterkeyhint="done"><button class="btn">Tambah</button></div>
@@ -903,7 +963,7 @@ const INTS=[[7,'Mingguan (7 hari)'],[14,'2 minggu'],[30,'Bulanan (30 hari)'],[90
 const PRE=[['Servis & cuci AC','GA',90],['Cek backup & server','IT',30],['Update antivirus & Windows','IT',30],['Cek APAR / pemadam','GA',180],['Bersihkan toren air','GA',90],['Cek UPS & kabel jaringan','IT',90]];
 const QR=['Sedang saya cek ya.','Saya menuju lokasi.','Sudah saya perbaiki, mohon dicek kembali.','Mohon info detail tambahan (lokasi/foto).'];
 const DAY=864e5,ME={id:'local',role:'user'};
-let ROLEKNOWN=false,afc='',afk='',afl='',aso='no',GATE=false,RAW={},ALL=[],AR=[],D={assets:[],maint:[],log:[],barang:[],todo:[]},CFG={ticketOpen:true},db=null,first=true,loaded=false,fs='Semua',ft='Semua',sort='new',q='',aq='',rq='',tab='kerja',viewAs=null,N=[],unread=0,sound=true,AC=null,LATE=new Set(),MN=new Set(),OPEN=new Set(),DRAFT={},RIW=new Set();
+let ROLEKNOWN=false,afc='',afk='',afl='',aso='no',GATE=false,RAW={},ALL=[],AR=[],D={assets:[],maint:[],log:[],barang:[],todo:[],briefing:[]},CFG={ticketOpen:true},db=null,first=true,loaded=false,fs='Semua',ft='Semua',sort='new',q='',aq='',rq='',tab='kerja',viewAs=null,N=[],unread=0,sound=true,AC=null,LATE=new Set(),MN=new Set(),OPEN=new Set(),DRAFT={},RIW=new Set();
 try{sound=localStorage.getItem('hd_snd')!=='0'}catch(e){}
 let agr='kat';try{const v=localStorage.getItem('hd_agr');if(['kat','lok','kon','wkt',''].includes(v))agr=v}catch(e){}
 const isAdmin=()=>ME.role==='admin'&&viewAs!=='user';
@@ -977,7 +1037,7 @@ function render(){
   if(!adm)renderUser();
   else{
     const lateM=D.maint.filter(m=>nextDue(m)<Date.now()).length,nr=ALL.filter(needReply).length;
-    $('#tabs').innerHTML=[['kerja',ic('clipboard')+' <span class="tl">Pekerjaan</span><span class="tp">Kerja</span>',D.log.filter(x=>x.status==='Proses'||x.status==='Pending').length],['todo',ic('check')+' To-Do',tdAngka()],['tiket',ic('ticket')+' Tiket',nr],['aset',ic('laptop')+' Aset',D.assets.filter(bad).length],['barang',ic('box')+' Barang',0],['jar',ic('network')+' Jaringan',netDown()],['rawat',ic('wrench')+' <span class="tl">Perawatan</span><span class="tp">Rawat</span>',lateM],['arsip',ic('archive')+' Arsip',0]].map(([k,l,n])=>`<button class="tab ${k===tab?'on':''}"${k===tab?' aria-current="page"':''} data-t="${k}">${l}${n?`<i>${n}</i>`:''}</button>`).join('');
+    $('#tabs').innerHTML=[['kerja',ic('clipboard')+' <span class="tl">Pekerjaan</span><span class="tp">Kerja</span>',D.log.filter(x=>x.status==='Proses'||x.status==='Pending').length],['todo',ic('check')+' <span class="tl">To-Do &amp; Briefing</span><span class="tp">To-Do</span>',tdAngka()],['tiket',ic('ticket')+' Tiket',nr],['aset',ic('laptop')+' Aset',D.assets.filter(bad).length],['barang',ic('box')+' Barang',0],['jar',ic('network')+' Jaringan',netDown()],['rawat',ic('wrench')+' <span class="tl">Perawatan</span><span class="tp">Rawat</span>',lateM],['arsip',ic('archive')+' Arsip',0]].map(([k,l,n])=>`<button class="tab ${k===tab?'on':''}"${k===tab?' aria-current="page"':''} data-t="${k}">${l}${n?`<i>${n}</i>`:''}</button>`).join('');
     $('#pKerja').classList.toggle('memuat',!logSiap);$('#pAset').classList.toggle('memuat',!asetSiap);
     $('#pKerja').hidden=tab!=='kerja';$('#pJar').hidden=tab!=='jar';$('#pTiket').hidden=tab!=='tiket';$('#pArsip').hidden=tab!=='arsip';$('#pAset').hidden=tab!=='aset';$('#pRawat').hidden=tab!=='rawat';$('#pBarang').hidden=tab!=='barang';$('#pTodo').hidden=tab!=='todo';
     tab==='kerja'?renderKerja():tab==='todo'?renderTodo():tab==='jar'?renderNet():tab==='tiket'?renderTiket():tab==='arsip'?renderArsip():tab==='aset'?renderAset():tab==='barang'?renderBarang():renderRawat();
@@ -3938,8 +3998,12 @@ const tdKartu=(x,g)=>`<div class="td${g==='telat'?' telat':''}${x.selesai?' bere
   <div class="tdisi"><b>${esc(x.judul)}</b><div class="row"><span class="pill" style="color:${PC[x.prio]}">${x.prio}</span><span class="pill" style="color:var(--${x.fd==='IT'?'it':'ga'})">${x.fd}</span>${g==='kini'?'':`<span class="meta">${x.selesai?'Selesai: '+tdTgl(dayKey(x.selesaiAt||Date.now())):tdTgl(x.tgl)}</span>`}</div>${x.catatan?`<p class="tdc">${esc(x.catatan)}</p>`:''}</div>
   <div class="tdaksi"><button type="button" class="del arc" data-tubah aria-label="Ubah tugas: ${esc(x.judul)}">Ubah</button><button type="button" class="del" data-thapus aria-label="Hapus tugas: ${esc(x.judul)}">Hapus</button></div></div>`;
 function renderTodo(){
-  const tolak=tdState==='tolak',gagal=tdState==='gagal';
-  $('#tdRules').hidden=!tolak;$('#tdGagal').hidden=!gagal;$('#tdBody').hidden=tolak||gagal;
+  const tolak=tdState==='tolak'||brState==='tolak',gagal=!tolak&&(tdState==='gagal'||brState==='gagal'),mati=tolak||gagal;
+  $('#tdRules').hidden=!tolak;$('#tdGagal').hidden=!gagal;$('#tdViews').hidden=mati;$('#tdBody').hidden=mati||tdView!=='todo';$('#brBody').hidden=mati||tdView!=='brief';
+  document.querySelectorAll('#tdViews [data-tv]').forEach(b=>{const on=b.dataset.tv===tdView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const br=brState==='ok'?D.briefing.find(x=>x.id===dayKey(Date.now())):null,kirim=brLokal&&brLokal.tgl===dayKey(Date.now())?brLokal.dikirimAt:br&&br.dikirimAt;
+  $('#brTanda').textContent=brState==='ok'?(kirim?'· sudah dikirim':'· belum dikirim'):'';
+  if(tdView==='brief'&&!mati)renderBrief();
   const tg=$('#td_tgl'),h=dayKey(Date.now());tdHari=h;
   if(!tg.value||tg.value===tg._auto){tg.value=h;tg._auto=h}
   if(tdState==='muat')return patchList($('#tdList'),skelItems());
@@ -4029,6 +4093,159 @@ $('#tdReload').onclick=$('#tdReload2').onclick=()=>location.reload();
 /* lewat tengah malam: kelompok Hari ini dan Terlambat disusun ulang */
 setInterval(()=>{if(tdHari&&dayKey(Date.now())!==tdHari)render()},30000);
 
+/* ===== Briefing pagi =====
+   Koleksi "briefing": satu dokumen per tanggal (draf dan tanda terkirim) dan dokumen "pengaturan" (nomor HRD, daftar skill).
+   Isi draf hanya berasal dari To-Do, catatan Pekerjaan, dan ketikan sendiri. */
+const BR_BAGIAN=[['p','Apa prioritas hari ini','Prioritas'],['m','Potensi Masalah','Potensi masalah'],['k','Perbaikan dari masalah kemarin','Perbaikan kemarin'],['s','Skill yang mau dilatih hari ini','Skill']];
+let brState='muat',tdView='todo',brLokal=null,brKotor=false,brTimer=0;
+const satuBaris=v=>String(v==null?'':v).replace(/\s*[\r\n]+\s*/g,' ').slice(0,300);
+const brBaris=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object').map(x=>({k:String(x.k||''),t:satuBaris(x.t)}));
+function bp(id,x){
+  if(id==='pengaturan')return{id,noHrd:String(x.noHrd||'').replace(/\D/g,''),skills:(Array.isArray(x.skills)?x.skills:[]).map(v=>satuBaris(v).trim()).filter(Boolean)};
+  const b=x.baris||{};
+  return{id,tgl:id,baris:{p:brBaris(b.p),m:brBaris(b.m),k:brBaris(b.k),s:brBaris(b.s)},dari:(Array.isArray(x.dari)?x.dari:[]).map(String),dikirimAt:+x.dikirimAt||0,teks:String(x.teks||''),updatedAt:+x.updatedAt||0};
+}
+const brAtur=()=>D.briefing.find(x=>x.id==='pengaturan')||{noHrd:'',skills:[]};
+/* isi otomatis: To-Do hari ini dan terlambat, serta pekerjaan Selesai pada hari terakhir sebelum hari ini */
+function brSumber(h){
+  const urut=(a,b)=>TD_PRIO.indexOf(a.prio)-TD_PRIO.indexOf(b.prio)||a.tgl.localeCompare(b.tgl)||a.createdAt-b.createdAt;
+  const p=D.todo.filter(x=>x.tgl===h||(x.tgl<h&&!x.selesai)).sort(urut).map(x=>({k:'t:'+x.id,t:x.judul}));
+  const lalu=D.log.filter(x=>x.status==='Selesai'&&x.at&&dayKey(x.at)<h),hari=lalu.reduce((m,x)=>dayKey(x.at)>m?dayKey(x.at):m,'');
+  const ada=new Set(),k=lalu.filter(x=>dayKey(x.at)===hari).sort((a,b)=>a.at-b.at).filter(x=>{const j=x.title.trim().toLowerCase();if(!j||ada.has(j))return false;ada.add(j);return true}).map(x=>({k:'l:'+x.id,t:satuBaris(x.title)}));
+  return{p,m:[],k,s:[],hari};
+}
+/* draf hari ini = yang tersimpan, ditambah data baru yang belum pernah masuk (baris yang sudah dihapus tidak kembali) */
+function brHitung(){
+  const h=dayKey(Date.now()),simpan=D.briefing.find(x=>x.id===h),src=brSumber(h);
+  let dasar=brLokal&&brLokal.tgl===h&&(brKotor||!simpan||simpan.updatedAt<brLokal.updatedAt)?brLokal:simpan;
+  if(!dasar)return{tgl:h,baris:{p:src.p,m:[],k:src.k,s:[]},dari:src.p.concat(src.k).map(x=>x.k),dikirimAt:0,teks:'',updatedAt:0,hari:src.hari};
+  const v=clone(dasar);v.tgl=h;v.hari=src.hari;
+  if(!v.dikirimAt)['p','k'].forEach(b=>{const punya=new Set(v.dari);src[b].forEach(x=>{if(punya.has(x.k))return;v.dari.push(x.k);if(!v.baris[b].some(y=>y.t.trim().toLowerCase()===x.t.trim().toLowerCase()))v.baris[b].push(x)})});
+  return v;
+}
+function brPesan(v){
+  const a=['Briefing Morning — Sarana Prasarana','','Divisi Sarana Prasarana'];
+  BR_BAGIAN.forEach(([b,judul],i)=>{const isi=v.baris[b].map(x=>satuBaris(x.t).trim()).filter(Boolean);a.push('',(i+1)+'. '+judul+':',...(isi.length?isi:['-']).map(t=>'- '+t))});
+  return a.join('\n');
+}
+function brSimpan(){
+  clearTimeout(brTimer);if(!brKotor||!brLokal||!db)return;
+  const v=brLokal,cap=v.updatedAt;
+  db.doc('briefing/'+v.tgl).set({baris:v.baris,dari:v.dari,dikirimAt:v.dikirimAt,teks:v.teks,updatedAt:cap})
+    .then(()=>{if(brLokal&&brLokal.updatedAt===cap)brKotor=false},e=>{console.error(e);toast('Gagal menyimpan briefing. Perubahan masih ada di halaman ini.')});
+}
+function brUbah(fn,ketik){
+  const v=brHitung();brLokal=clone(v);fn(brLokal);brLokal.updatedAt=Math.max(Date.now(),(v.updatedAt||0)+1);brKotor=true;
+  clearTimeout(brTimer);
+  if(ketik)brTimer=setTimeout(brSimpan,700);else brSimpan();
+}
+const brTanggal=k=>dayLabel(k);
+function brPratinjau(v){
+  const t=brPesan(v),no=brAtur().noHrd;
+  $('#brTeks').textContent=t;
+  $('#brWa').href='https://wa.me/'+no+'?text='+encodeURIComponent(t);
+  $('#brTujuan').textContent=no?'Tujuan: nomor HRD +'+no:'Nomor HRD belum diisi. Anda memilih chat atau grup sendiri di WhatsApp.';
+  const st=$('#brStatus'),kirim=v.dikirimAt;
+  st.textContent=kirim?'Sudah dikirim pukul '+hm(kirim)+' WIB':'Belum dikirim';st.style.color=kirim?'var(--ok)':'var(--warn)';
+  $('#brTanda').textContent=kirim?'· sudah dikirim':'· belum dikirim';
+  $('#brTandai').textContent=kirim?'Batalkan tanda terkirim':'Tandai sudah dikirim';
+  $('#brCatat').textContent=!kirim?'Setelah pesan terkirim di WhatsApp, tekan “Tandai sudah dikirim”.':v.teks&&v.teks!==t?'Isi draf sudah berubah sejak ditandai terkirim.':'';
+}
+const brTanda=(v,skill)=>JSON.stringify([v.tgl,v.hari,BR_BAGIAN.map(([b])=>v.baris[b].map(x=>x.t)),skill]);
+function brEditor(v){
+  const el=$('#brEditor'),skill=brAtur().skills,tanda=brTanda(v,skill);
+  if(el._t===tanda)return;el._t=tanda;
+  const a=document.activeElement,ada=el.contains(a),pos=ada?{b:(a.closest('[data-b]')||{dataset:{}}).dataset.b,i:(a.closest('li')||{dataset:{}}).dataset.i,tambah:!!a.closest('.brtambah'),aksi:[...a.attributes].map(x=>x.name).find(n=>/^data-(naik|turun|buang)$/.test(n)),s:a.selectionStart}:null;
+  const ketikan={};el.querySelectorAll('.brtambah').forEach(f=>ketikan[f.closest('[data-b]').dataset.b]=f.querySelector('input').value);
+  const ket={p:'Dari To-Do hari ini dan yang terlambat.',m:'Ketik sendiri. Jika kosong, pesan berisi “-”.',k:v.hari?'Dari pekerjaan Selesai pada '+brTanggal(v.hari)+'.':'Belum ada pekerjaan Selesai sebelum hari ini.',s:'Pilih dari daftar skill atau ketik sendiri.'};
+  el.innerHTML=BR_BAGIAN.map(([b,judul,nama],n)=>{
+    const L=v.baris[b],dipakai=new Set(L.map(x=>x.t.trim().toLowerCase())),pilih=b==='s'?skill.filter(x=>!dipakai.has(x.toLowerCase())):[];
+    return `<section class="brs" data-b="${b}"><h4>${n+1}. ${judul}:</h4><p class="meta">${esc(ket[b])}</p>
+    <ul class="brbaris">${L.map((x,i)=>`<li data-i="${i}"><div class="autosz" data-v="${esc(x.t)}"><textarea rows="1" maxlength="300" aria-label="${nama}, baris ${i+1}">${esc(x.t)}</textarea></div><div class="bra"><button type="button" data-naik aria-label="Naikkan ${nama} baris ${i+1}" ${i?'':'disabled'}>↑</button><button type="button" data-turun aria-label="Turunkan ${nama} baris ${i+1}" ${i<L.length-1?'':'disabled'}>↓</button><button type="button" data-buang aria-label="Hapus ${nama} baris ${i+1}">✕</button></div></li>`).join('')}</ul>
+    ${pilih.length?`<div class="brchip">${pilih.map(x=>`<button type="button" class="chip" data-skill="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''}
+    <form class="brtambah" novalidate><input maxlength="300" placeholder="Tambah baris…" aria-label="Tambah baris ${nama}" autocomplete="off" enterkeyhint="done"><button class="btn ghost">Tambah</button></form></section>`}).join('');
+  el.querySelectorAll('.brtambah').forEach(f=>{f.querySelector('input').value=ketikan[f.closest('[data-b]').dataset.b]||''});
+  if(pos&&pos.b){
+    const sek=el.querySelector(`[data-b="${pos.b}"]`);let t=null;
+    if(pos.tambah)t=sek.querySelector('.brtambah input');
+    else if(pos.i!=null){const li=sek.querySelectorAll('li'),r=li[Math.min(+pos.i,li.length-1)];if(r){t=r.querySelector(pos.aksi?`[${pos.aksi}]`:'textarea');if(t&&t.disabled)t=r.querySelector('textarea')}}
+    t=t||sek.querySelector('.brtambah input');t.focus({preventScroll:true});try{t.setSelectionRange(pos.s,pos.s)}catch(e){}
+  }
+}
+function brRiwayat(){
+  const L=D.briefing.filter(x=>x.id!=='pengaturan').sort((a,b)=>b.id.localeCompare(a.id)).slice(0,60),el=$('#brRiwIsi');
+  const tanda=JSON.stringify(L.map(x=>[x.id,x.updatedAt]));if(el._t===tanda)return;el._t=tanda;
+  const buka=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.id));
+  el.innerHTML=L.length?L.map(x=>`<details class="brriw" data-id="${esc(x.id)}" ${buka.has(x.id)?'open':''}><summary><b>${esc(brTanggal(x.id))}</b><span class="pill" style="color:var(--${x.dikirimAt?'ok':'warn'})">${x.dikirimAt?'Dikirim '+hm(x.dikirimAt):'Tidak ditandai terkirim'}</span></summary><pre class="brpesan" tabindex="0" aria-label="Isi briefing">${esc(x.dikirimAt&&x.teks?x.teks:brPesan(x))}</pre><button type="button" class="btn ghost" data-salin>Salin teks</button></details>`).join(''):'<p class="meta" style="margin:0">Belum ada riwayat. Draf yang diubah atau ditandai terkirim akan muncul di sini.</p>';
+}
+function renderBrief(){
+  const siap=brState==='ok'&&tdState==='ok'&&logSiap;
+  $('#brMuat').hidden=siap;$('#brIsi').hidden=!siap;if(!siap)return;
+  const v=brHitung(),atur=brAtur();
+  $('#brTgl').textContent='Briefing '+brTanggal(v.tgl);
+  brEditor(v);brPratinjau(v);brRiwayat();
+  const no=$('#br_no');if(document.activeElement!==no&&no._v!==atur.noHrd){no._v=atur.noHrd;no.value=atur.noHrd?'+'+atur.noHrd:''}
+  const sk=$('#brSkill'),h=atur.skills.map((x,i)=>`<li><span>${esc(x)}</span><button type="button" class="del" data-sk="${i}" aria-label="Hapus skill: ${esc(x)}">Hapus</button></li>`).join('')||'<li class="meta">Daftar masih kosong.</li>';
+  if(sk._h!==h){sk._h=h;sk.innerHTML=h}
+}
+const salinTeks=async t=>{
+  try{await navigator.clipboard.writeText(t);toast('Teks disalin')}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(er){}a.remove();toast(ok?'Teks disalin':'Tidak bisa menyalin otomatis. Blok teks pratinjau lalu salin.')}
+};
+$('#tdViews').onclick=e=>{const b=e.target.closest('[data-tv]');if(b){if(tdView==='brief')brSimpan();tdView=b.dataset.tv;render()}};
+$('#brEditor').addEventListener('input',e=>{
+  if(!e.target.matches('textarea'))return;
+  const t=e.target,b=t.closest('[data-b]').dataset.b,i=+t.closest('li').dataset.i,isi=satuBaris(t.value);
+  if(isi!==t.value)t.value=isi;t.parentNode.dataset.v=isi;
+  brUbah(v=>{if(v.baris[b][i])v.baris[b][i].t=isi},true);
+  const v=brHitung();$('#brEditor')._t=brTanda(v,brAtur().skills);brPratinjau(v);
+});
+$('#brEditor').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('textarea')){e.preventDefault();const f=e.target.closest('.brs').querySelector('.brtambah input');f.focus()}});
+$('#brEditor').addEventListener('click',e=>{
+  const s=e.target.closest('[data-b]');if(!s)return;const b=s.dataset.b,sk=e.target.closest('[data-skill]');
+  if(sk){brUbah(v=>v.baris[b].push({k:'',t:sk.dataset.skill}));render();return}
+  const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i,ke=e.target.closest('[data-naik]')?i-1:e.target.closest('[data-turun]')?i+1:null;
+  if(ke!==null){brUbah(v=>{const L=v.baris[b];if(L[ke]&&L[i])[L[i],L[ke]]=[L[ke],L[i]]});render();
+    const r=document.querySelectorAll(`#brEditor [data-b="${b}"] li`)[ke];if(r){const x=r.querySelector(ke<i?'[data-naik]':'[data-turun]');(x.disabled?r.querySelector('textarea'):x).focus({preventScroll:true})}}
+  else if(e.target.closest('[data-buang]')){brUbah(v=>v.baris[b].splice(i,1));render();
+    const sek=document.querySelector(`#brEditor [data-b="${b}"]`),r=sek.querySelectorAll('li'),x=r[Math.min(i,r.length-1)];(x?x.querySelector('[data-buang]'):sek.querySelector('.brtambah input')).focus({preventScroll:true})}
+});
+$('#brEditor').addEventListener('submit',e=>{
+  e.preventDefault();const s=e.target.closest('[data-b]'),b=s.dataset.b,j=e.target.querySelector('input'),t=satuBaris(j.value).trim();
+  if(!t){j.focus();return}
+  j.value='';brUbah(v=>v.baris[b].push({k:'',t}));render();document.querySelector(`#brEditor [data-b="${b}"] .brtambah input`).focus({preventScroll:true});
+});
+$('#brWa').addEventListener('click',()=>brSimpan());
+$('#brSalin').onclick=()=>{brSimpan();salinTeks($('#brTeks').textContent)};
+$('#brTandai').onclick=()=>{
+  const sudah=brHitung().dikirimAt;
+  brUbah(v=>{v.dikirimAt=sudah?0:Date.now();v.teks=sudah?'':brPesan(v)});render();
+  toast(sudah?'Tanda terkirim dibatalkan':'Briefing hari ini ditandai sudah dikirim');
+};
+$('#brSusun').onclick=()=>konfirmasi('Susun ulang draf hari ini?','Prioritas dan perbaikan kemarin diambil lagi dari data terbaru, termasuk baris yang pernah dihapus atau diubah. Potensi masalah dan skill tetap.','Susun ulang',()=>{
+  brUbah(v=>{const src=brSumber(v.tgl);v.baris.p=src.p;v.baris.k=src.k;v.dari=src.p.concat(src.k).map(x=>x.k)});render();toast('Draf disusun ulang');
+},true);
+async function brSimpanAtur(ubah,pesan){
+  const a=clone(brAtur()),p={noHrd:a.noHrd,skills:a.skills};ubah(p);p.updatedAt=Date.now();
+  try{await db.doc('briefing/pengaturan').set(p);toast(pesan)}catch(e){console.error(e);toast('Gagal menyimpan pengaturan')}
+}
+$('#brNoForm').onsubmit=e=>{
+  e.preventDefault();let n=$('#br_no').value.replace(/\D/g,'');
+  if(n.startsWith('0'))n='62'+n.slice(1);else if(n.startsWith('8'))n='62'+n;
+  if(($('#br_no').value.trim()&&!n)||(n&&!/^\d{10,15}$/.test(n)))return toast('Nomor belum lengkap atau salah. Contoh: 0812-3456-7890');
+  $('#br_no')._v=null;$('#br_no').blur();
+  brSimpanAtur(p=>p.noHrd=n,n?'Nomor HRD disimpan':'Nomor HRD dikosongkan');
+};
+$('#brSkillForm').onsubmit=e=>{
+  e.preventDefault();const j=$('#br_skill'),t=satuBaris(j.value).trim();if(!t){j.focus();return}
+  if(brAtur().skills.some(x=>x.toLowerCase()===t.toLowerCase()))return toast('Skill itu sudah ada di daftar');
+  j.value='';j.focus();brSimpanAtur(p=>p.skills=p.skills.concat(t),'Skill ditambahkan');
+};
+$('#brSkill').onclick=e=>{const b=e.target.closest('[data-sk]');if(b){const nama=brAtur().skills[+b.dataset.sk];brSimpanAtur(p=>p.skills=p.skills.filter(x=>x!==nama),'Skill dihapus')}};
+$('#brRiwIsi').onclick=e=>{const b=e.target.closest('[data-salin]');if(b)salinTeks(b.closest('details').querySelector('pre').textContent)};
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')brSimpan()});
+addEventListener('pagehide',brSimpan);
+
 /* Data masuk + notifikasi */
 function onData(){
   const prev=new Map(ALL.map(t=>[t.id,t]));flat();
@@ -4081,6 +4298,7 @@ render();
       db.collection('assets').onSnapshot(s=>{D.assets=s.docs.map(x=>an(Object.assign({id:x.id},x.data())));asetSiap=true;render();cekPindai()},()=>{asetSiap=true;render()});
       db.collection('log').onSnapshot(s=>{D.log=s.docs.map(x=>kn(Object.assign({id:x.id},x.data())));logSiap=true;render()},()=>{logSiap=true;render()});
       db.collection('todo').onSnapshot(s=>{D.todo=s.docs.map(x=>tn(x.id,x.data()));tdState='ok';render()},e=>{tdState=e&&e.code==='permission-denied'?'tolak':'gagal';render()});
+      db.collection('briefing').onSnapshot(s=>{D.briefing=s.docs.map(x=>bp(x.id,x.data()));brState='ok';render()},e=>{brState=e&&e.code==='permission-denied'?'tolak':'gagal';render()});
       db.collection('barang').onSnapshot(s=>{D.barang=s.docs.map(x=>bn(Object.assign({},x.data(),{id:x.id})));brgState='ok';render()},e=>{brgState=e&&e.code==='permission-denied'?'tolak':'gagal';render()});
       db.doc('net/topo').onSnapshot(s=>{const j=s.exists?(s.data()||{}).json:'',t=typeof j==='string'?j:'';if(NET.loaded&&t===NET.last)return;const o=parseTopo(t);NET.nodes=o.nodes;NET.links=o.links;NET.last=t;NET.loaded=true;if(!ndrag)render()},()=>{});
       db.doc('net/status').onSnapshot(s=>{const o=parseStatus(s.exists?String((s.data()||{}).json||''):''),prev=NET.st;NET.st=o;if(NET.loaded2&&monFresh())NET.nodes.forEach(n=>{if(n.mon===false||!n.ip)return;const a=prev.devices[n.id],b=o.devices[n.id];if(a&&b&&!!a.up!==!!b.up)notify(b.up?'Perangkat kembali online':'Perangkat offline',n.name+(n.ip?' ('+n.ip+')':''))});NET.loaded2=true;render()},()=>{});
